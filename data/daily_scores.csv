@@ -1,10 +1,10 @@
 date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick_eligible
-2026-11-27,TSLA,0.985,10,0,0.35,"Tesla, Inc. ",True,False
-2026-11-27,MU,0.701,2,1,0.55,"Micron Technology, Inc.",False,False
-2026-11-27,SNDK,0.26,1,0,0.3,Sandisk Corporation,False,False
-2026-11-27,WMT,0.12,2,0,0.2,Walmart Inc.,False,False
-2026-11-27,AMD,0.044,1,0,0.1,"Advanced Micro Devices, Inc.",False,False
-2026-11-27,BBY,-0.022,1,0,0.1,"Best Buy Co., Inc. Common Stoc",False,False
-2026-11-27,GOOG,-0.112,1,0,0.4,Alphabet Inc.,False,False
-2026-11-27,NVDA,-0.161,15,4,0.367,NVIDIA Corporation,True,True
-2026-11-27,AAPL,-0.616,13,1,0.369,Apple Inc.,True,False
+2026-11-27,TSLA,1.18,12,0,0.383,"Tesla, Inc. ",True,False
+2026-11-27,MU,0.528,2,1,0.35,"Micron Technology, Inc.",False,False
+2026-11-27,SNDK,0.234,1,0,0.3,Sandisk Corporation,False,False
+2026-11-27,AMD,0.12,1,0,0.2,"Advanced Micro Devices, Inc.",False,False
+2026-11-27,WMT,0.04,1,0,0.0,Walmart Inc.,False,False
+2026-11-27,BMO,0.0,1,0,0.0,Bank Of Montreal Common Stock,False,False
+2026-11-27,GOOG,-0.105,1,0,0.5,Alphabet Inc.,False,False
+2026-11-27,NVDA,-0.271,16,4,0.281,NVIDIA Corporation,True,True
+2026-11-27,AAPL,-0.555,11,1,0.336,Apple Inc.,True,False
