@@ -1,0 +1,4 @@
+date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick_eligible
+2026-11-27,AAPL,0.0,0,0,0.0,Apple Inc.,True,False
+2026-11-27,NVDA,0.0,0,0,0.0,NVIDIA Corporation,True,False
+2026-11-27,TSLA,0.0,0,0,0.0,"Tesla, Inc. ",True,False
