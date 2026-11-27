@@ -146,7 +146,8 @@ def ask_llama(prompt):
 
 
 PROMPT = """You are a financial news analyst. For each numbered headline, return:
-- "tickers": US stock tickers of public companies the story is mainly about (max 3). [] if none, if it is general news, or if the company is private (for example SpaceX, OpenAI, Stripe are private: use [] for them, never a similar-sounding ticker).
+- "tickers": US stock tickers of public companies the story is mainly about (max 3). [] if none or if it is general news. Private companies (for example SpaceX, OpenAI, Stripe) get no ticker, never a similar-sounding one. But if a private company is in a story with a public company, still give the public company's ticker (for example "OpenAI sues Apple" gives ["AAPL"]).
+- Judge "sentiment" from the point of view of the tickers you listed (for example being sued is bad for the company being sued).
 - "sentiment": from -1.0 (very bad for those companies) to 1.0 (very good). 0 if neutral or unclear.
 - "surprise": from 0.0 (old news, routine, opinion, listicle) to 1.0 (major unexpected event like an acquisition, lawsuit, earnings surprise, CEO change).
 
