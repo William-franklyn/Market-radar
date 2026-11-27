@@ -1,4 +1,7 @@
 date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick_eligible
+2026-11-27,NVDA,1.085,14,3,0.414,NVIDIA Corporation,True,True
+2026-11-27,MU,0.822,2,1,0.5,"Micron Technology, Inc.",False,False
+2026-11-27,SNDK,0.192,1,0,0.2,Sandisk Corporation,False,False
+2026-11-27,TSLA,0.144,10,0,0.31,"Tesla, Inc. ",True,False
+2026-11-27,AMD,0.1,1,0,0.0,"Advanced Micro Devices, Inc.",False,False
 2026-11-27,AAPL,0.0,0,0,0.0,Apple Inc.,True,False
-2026-11-27,NVDA,0.0,0,0,0.0,NVIDIA Corporation,True,False
-2026-11-27,TSLA,0.0,0,0,0.0,"Tesla, Inc. ",True,False
