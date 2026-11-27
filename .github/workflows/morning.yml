@@ -49,6 +49,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
         run: python radar.py
+      - name: Check past scores against real prices
+        if: steps.gate.outputs.go == 'true'
+        run: python scorecard.py
 
       - name: Save today's scores to the repo
         if: steps.gate.outputs.go == 'true'
