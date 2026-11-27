@@ -45,3 +45,17 @@ export async function loadScorecard(): Promise<ScorecardRow[]> {
     hit: toBool(r.hit),
   }));
 }
+
+// Asks GitHub when the morning scan last saved data.
+export async function loadLastUpdated(): Promise<Date | null> {
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/William-franklyn/Market-radar/commits?path=data/daily_scores.csv&per_page=1"
+    );
+    if (!res.ok) return null;
+    const commits = await res.json();
+    return commits.length ? new Date(commits[0].commit.committer.date) : null;
+  } catch {
+    return null;
+  }
+}
