@@ -30,6 +30,5 @@ export function ScoreChart({ rows }: { rows: ScoreRow[] }) {
         </LineChart>
       </ResponsiveContainer>
     </div>
-  />
   );
 }
