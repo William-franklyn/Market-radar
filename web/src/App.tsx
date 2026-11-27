@@ -6,6 +6,7 @@ import { Leaderboard } from "./components/Leaderboard";
 import { ScoreChart } from "./components/ScoreChart";
 import { Headlines } from "./components/Headlines";
 import { Analysis } from "./components/Analysis";
+import { TodaysPick } from "./components/TodaysPick";
 
 export default function App() {
   const [scores, setScores] = useState<ScoreRow[]>([]);
@@ -58,6 +59,7 @@ export default function App() {
         <div className="grid"><div className="panel span-12 sub">Loading data…</div></div>
       ) : (
         <main className="grid">
+          <TodaysPick rows={today} />
           <Watchlist rows={today} />
           <Leaderboard rows={today} />
           <ScoreChart rows={scores} />
