@@ -1,0 +1,47 @@
+// Downloads the CSV files from the GitHub repo and turns them into typed rows.
+import Papa from "papaparse";
+import type { NewsRow, ScoreRow, ScorecardRow } from "../types";
+
+const BASE = "https://raw.githubusercontent.com/William-franklyn/Market-radar/main/data";
+
+// Python writes booleans as "True"/"False", so we convert them ourselves.
+function toBool(v: unknown): boolean | null {
+  if (v === true || v === "True" || v === "true") return true;
+  if (v === false || v === "False" || v === "false") return false;
+  return null;
+}
+
+async function loadCsv<T>(path: string): Promise<T[]> {
+  const res = await fetch(`${BASE}/${path}?t=${Date.now()}`); // ?t= avoids old cached copies
+  if (!res.ok) return []; // file not there yet
+  const text = await res.text();
+  const parsed = Papa.parse<Record<string, unknown>>(text, {
+    header: true,
+    dynamicTyping: true,
+    skipEmptyLines: true,
+  });
+  return parsed.data as T[];
+}
+
+export async function loadScores(): Promise<ScoreRow[]> {
+  const rows = await loadCsv<ScoreRow>("daily_scores.csv");
+  return rows.map((r) => ({
+    ...r,
+    on_watchlist: toBool(r.on_watchlist) ?? false,
+    pick_eligible: toBool(r.pick_eligible) ?? false,
+  }));
+}
+
+export async function loadNews(day: string): Promise<NewsRow[]> {
+  return loadCsv<NewsRow>(`news/${day}.csv`);
+}
+
+export async function loadScorecard(): Promise<ScorecardRow[]> {
+  const rows = await loadCsv<ScorecardRow>("scorecard.csv");
+  return rows.map((r) => ({
+    ...r,
+    on_watchlist: toBool(r.on_watchlist) ?? false,
+    pick_eligible: toBool(r.pick_eligible) ?? false,
+    hit: toBool(r.hit),
+  }));
+}
