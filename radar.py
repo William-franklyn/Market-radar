@@ -120,8 +120,8 @@ def load_us_tickers():
 US_TICKERS = {}
 
 # ---------- 2. Llama reads each headline ----------
-CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN")
+CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip().strip('"').strip("'").strip()
+CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip().strip('"').strip("'").strip()
 MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 
 
