@@ -180,7 +180,7 @@ def parse_answer(text):
     return clean
 
 
-def score_headlines(df, batch_size=25):
+def score_headlines(df, batch_size=10):
     results = {}
     batches = failed = 0
     for start in range(0, len(df), batch_size):
@@ -190,6 +190,7 @@ def score_headlines(df, batch_size=25):
         try:
             answer = ask_llama(PROMPT.format(lines=lines))
             parsed = parse_answer(answer)
+            print(f"Batch {batches}: Llama read {len(parsed)} of {len(batch)} headlines")
             if not parsed:
                 print("Llama answered, but I could not read it. Start of answer:", answer[:300])
                 failed += 1
