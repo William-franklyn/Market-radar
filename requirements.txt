@@ -2,3 +2,5 @@ feedparser
 pandas
 pandas_market_calendars
 requests
+yfinance
+
