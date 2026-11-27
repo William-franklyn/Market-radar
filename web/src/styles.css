@@ -1,0 +1,65 @@
+:root {
+  --bg: #0a0e14;
+  --panel: #11161f;
+  --border: #1f2833;
+  --text: #c9d1d9;
+  --muted: #6e7681;
+  --accent: #f0b429;
+  --up: #26d07c;
+  --down: #ff5c5c;
+  --mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+}
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; border-bottom: 1px solid var(--border); background: #0d1117;
+}
+.brand { font-family: var(--mono); font-weight: 600; letter-spacing: 2px; color: var(--accent); }
+.topbar select {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  font-family: var(--mono); padding: 4px 8px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 12px 20px; }
+.panel { background: var(--panel); border: 1px solid var(--border); padding: 12px; min-width: 0; }
+.panel h2 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--muted); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+.ticker { font-family: var(--mono); font-size: 18px; font-weight: 600; }
+.big { font-family: var(--mono); font-size: 28px; margin: 6px 0; }
+.sub { color: var(--muted); font-size: 11px; }
+.num { font-family: var(--mono); text-align: right; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.flat { color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 10px; text-transform: uppercase; color: var(--muted);
+  padding: 4px 6px; border-bottom: 1px solid var(--border);
+}
+td { padding: 5px 6px; border-bottom: 1px solid #161c25; }
+tr:hover td { background: #161c25; }
+.scroll { max-height: 360px; overflow-y: auto; }
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.badge { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--border); }
+.badge.ok { color: var(--up); border-color: var(--up); }
+
+@media (max-width: 900px) { .span-4, .span-6, .span-8 { grid-column: span 12; } }
