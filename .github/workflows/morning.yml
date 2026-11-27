@@ -1,1 +1,64 @@
+name: Morning scan
 
+on:
+  schedule:
+    # GitHub uses UTC time. These two cover 8:30 a.m. Eastern in both
+    # winter and summer time. The check below runs only the right one.
+    - cron: "30 12 * * 1-5"
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:   # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write      # lets the job save the history file back to the repo
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only run before the market opens (8:00 to 9:29 a.m. Eastern)
+        id: gate
+        run: |
+          H=$(TZ=America/New_York date +%H)
+          M=$(TZ=America/New_York date +%M)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "08" ] || { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not 8 a.m. Eastern right now, skipping."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Get the code
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install packages
+        if: steps.gate.outputs.go == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Scan and score the news
+        if: steps.gate.outputs.go == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python radar.py
+
+      - name: Save today's scores to the repo
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          git config user.name "market-radar-bot"
+          git config user.email "actions@github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Scores for $(TZ=America/New_York date +%Y-%m-%d)"
+            git push
+          fi
