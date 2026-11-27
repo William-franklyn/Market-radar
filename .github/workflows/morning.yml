@@ -52,6 +52,10 @@ jobs:
       - name: Check past scores against real prices
         if: steps.gate.outputs.go == 'true'
         run: python scorecard.py
+      - name: Save recent prices for the website
+        if: steps.gate.outputs.go == 'true'
+        run: python prices.py
+        
 
       - name: Save today's scores to the repo
         if: steps.gate.outputs.go == 'true'
