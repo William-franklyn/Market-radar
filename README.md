@@ -4,7 +4,7 @@
 
 [Live Dashboard](https://market-radar-jet.vercel.app/) · Python · GitHub Actions · Llama 3.3 70B on Cloudflare Workers AI · React · TypeScript · Vite · Vitest · Vercel
 
-> **Paper trading only. Not financial advice.** This is a research and engineering project. No real money is traded.
+> ** Disclaimer: Paper trading only. Not financial advice.** This is a research and engineering project. No real money is traded.
 
 ---
 
