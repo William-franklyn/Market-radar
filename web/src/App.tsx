@@ -1,26 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
-import type { NewsRow, ScoreRow, ScorecardRow } from "./types";
-import { loadLastUpdated, loadNews, loadScorecard, loadScores } from "./data/load";
+import type { NewsRow, PriceRow, ScoreRow, ScorecardRow } from "./types";
+import { loadLastUpdated, loadNews, loadPrices, loadScorecard, loadScores } from "./data/load";
 import { Watchlist } from "./components/Watchlist";
 import { Leaderboard } from "./components/Leaderboard";
 import { ScoreChart } from "./components/ScoreChart";
 import { Headlines } from "./components/Headlines";
 import { Analysis } from "./components/Analysis";
 import { TodaysPick } from "./components/TodaysPick";
+import { Prices } from "./components/Prices";
 
 export default function App() {
   const [scores, setScores] = useState<ScoreRow[]>([]);
   const [card, setCard] = useState<ScorecardRow[]>([]);
+  const [prices, setPrices] = useState<PriceRow[]>([]);
   const [news, setNews] = useState<NewsRow[]>([]);
   const [day, setDay] = useState("");
   const [updated, setUpdated] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load scores, scorecard and last-updated time once when the page opens.
+  // Load scores, scorecard, prices and last-updated time once when the page opens.
   useEffect(() => {
-    Promise.all([loadScores(), loadScorecard(), loadLastUpdated()]).then(([s, c, u]) => {
+    Promise.all([loadScores(), loadScorecard(), loadPrices(), loadLastUpdated()]).then(([s, c, p, u]) => {
       setScores(s);
       setCard(c);
+      setPrices(p);
       setUpdated(u);
       const days = [...new Set(s.map((r) => r.date))].sort().reverse();
       if (days.length) setDay(days[0]);
@@ -61,6 +64,7 @@ export default function App() {
         <main className="grid">
           <TodaysPick rows={today} />
           <Watchlist rows={today} />
+          <Prices rows={prices} day={day} />
           <Leaderboard rows={today} />
           <ScoreChart rows={scores} />
           <Headlines rows={news} />
