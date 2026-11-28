@@ -4,7 +4,9 @@
 
 [Live Dashboard](https://market-radar-jet.vercel.app/) · Python · GitHub Actions · Llama 3.3 70B on Cloudflare Workers AI · React · TypeScript · Vite · Vitest · Vercel
 
-> ** Disclaimer: Paper trading only. Not financial advice.** This is a research and engineering project. No real money is traded.
+![Market Radar dashboard](header.PNG)
+
+> **Paper trading only. Not financial advice.** This is a research and engineering project. No real money is traded.
 
 ---
 
@@ -141,6 +143,8 @@ flowchart TD
     AG --> OUT["daily_scores.csv"]
 ```
 
+![Headline feed with AI sentiment and surprise scores](news.PNG)
+
 ### Source trust weights
 
 | Weight | Sources |
@@ -212,7 +216,11 @@ Computed in the browser from the scorecard:
 
 ## Dashboard
 
-Built to feel like a professional trading terminal: dark panels, dense data, green and red for direction, monospace numbers.
+Built to feel like a professional trading terminal: dark panels, dense data, green and red for direction, monospace numbers. A light mode is one click away.
+
+![Watchlist score history and price chart](chart.PNG)
+
+![All companies in the news, ranked by score](companies.PNG)
 
 | Panel | What it shows |
 |---|---|
@@ -225,7 +233,12 @@ Built to feel like a professional trading terminal: dark panels, dense data, gre
 | Paper trading | $10,000 strategy vs holding the market |
 | Analysis | Hit rate, trusted vs untrusted, correlation, per company |
 
-A date picker in the top bar shows any past day, and the top bar shows when the last scan ran.
+Other features:
+
+- **Date picker** to view any past day
+- **Last scan time** in the top bar
+- **Click to expand** on charts and long tables, with Esc to close
+- **Dark and light mode**, remembered between visits
 
 ---
 
@@ -266,7 +279,8 @@ Market-radar/
 │       ├── App.tsx
 │       ├── types.ts      # typed shapes of every CSV
 │       ├── format.ts     # shared number formatting
-│       ├── styles.css    # terminal theme
+│       ├── maximize.ts   # click-to-expand panels
+│       ├── styles.css    # dark and light terminal themes
 │       ├── data/load.ts  # loads CSVs from GitHub
 │       ├── analysis/
 │       │   ├── stats.ts       # hit rate, correlation, splits
