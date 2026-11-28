@@ -10,6 +10,18 @@
   --mono: "IBM Plex Mono", monospace;
 }
 
+/* Light mode: same layout, swapped colours */
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --border: #d8dee4;
+  --text: #1f2328;
+  --muted: #656d76;
+  --accent: #b7791f;
+  --up: #1a7f37;
+  --down: #cf222e;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -23,11 +35,18 @@ body {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 20px; border-bottom: 1px solid var(--border); background: #0d1117;
 }
+[data-theme="light"] .topbar { background: #ffffff; }
 .brand { font-family: var(--mono); font-weight: 600; letter-spacing: 2px; color: var(--accent); }
 .topbar select {
   background: var(--panel); color: var(--text); border: 1px solid var(--border);
   font-family: var(--mono); padding: 4px 8px;
 }
+
+.theme-btn {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 11px; padding: 4px 10px; cursor: pointer; margin-right: 8px;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 12px 20px; }
 .panel { background: var(--panel); border: 1px solid var(--border); padding: 12px; min-width: 0; }
@@ -55,6 +74,8 @@ th {
 }
 td { padding: 5px 6px; border-bottom: 1px solid #161c25; }
 tr:hover td { background: #161c25; }
+[data-theme="light"] td { border-bottom-color: #eef1f4; }
+[data-theme="light"] tr:hover td { background: #f6f8fa; }
 .scroll { max-height: 360px; overflow-y: auto; }
 a { color: var(--text); text-decoration: none; }
 a:hover { color: var(--accent); }
@@ -64,7 +85,7 @@ a:hover { color: var(--accent); }
 
 @media (max-width: 900px) { .span-4, .span-6, .span-8 { grid-column: span 12; } }
 
-/* Dark scrollbars */
+/* Scrollbars that match the theme */
 .scroll::-webkit-scrollbar { width: 8px; }
 .scroll::-webkit-scrollbar-track { background: var(--panel); }
 .scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
@@ -85,6 +106,7 @@ a:hover { color: var(--accent); }
   position: fixed; inset: 16px; z-index: 50;
   overflow: auto; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75);
 }
+[data-theme="light"] .panel.max { box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35); }
 .panel.max h2::after { content: "Close ✕"; position: absolute; right: 0; color: var(--muted); }
 .panel.max h2:hover::after { content: "Click or press Esc to close ✕"; color: var(--accent); }
 .panel.max .scroll { max-height: none; }
