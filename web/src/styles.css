@@ -63,3 +63,16 @@ a:hover { color: var(--accent); }
 .badge.ok { color: var(--up); border-color: var(--up); }
 
 @media (max-width: 900px) { .span-4, .span-6, .span-8 { grid-column: span 12; } }
+
+/* Maximize: click a panel title to make it full screen */
+.panel h2 { cursor: pointer; position: relative; }
+.panel h2::after { content: "⤢"; position: absolute; right: 0; color: var(--muted); }
+.panel h2:hover::after { color: var(--accent); }
+
+.panel.max {
+  position: fixed; inset: 16px; z-index: 50;
+  overflow: auto; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75);
+}
+.panel.max h2::after { content: "✕"; }
+.panel.max .scroll { max-height: none; }
+.panel.max .recharts-responsive-container { height: calc(100vh - 140px) !important; }
