@@ -10,6 +10,8 @@ import { TodaysPick } from "./components/TodaysPick";
 import { Prices } from "./components/Prices";
 import { PaperTrading } from "./components/PaperTrading";
 
+type Theme = "dark" | "light";
+
 export default function App() {
   const [scores, setScores] = useState<ScoreRow[]>([]);
   const [card, setCard] = useState<ScorecardRow[]>([]);
@@ -18,6 +20,15 @@ export default function App() {
   const [day, setDay] = useState("");
   const [updated, setUpdated] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState<Theme>(
+    () => (localStorage.getItem("theme") as Theme) || "dark"
+  );
+
+  // Apply the theme to the whole page and remember it for next time.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   // Load scores, scorecard, prices and last-updated time once when the page opens.
   useEffect(() => {
@@ -54,9 +65,17 @@ export default function App() {
         <div className="sub">
           {updatedText} · paper trading only · not financial advice
         </div>
-        <select value={day} onChange={(e) => setDay(e.target.value)}>
-          {days.map((d) => <option key={d} value={d}>{d}</option>)}
-        </select>
+        <div>
+          <button
+            className="theme-btn"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? "☀ Light" : "☾ Dark"}
+          </button>
+          <select value={day} onChange={(e) => setDay(e.target.value)}>
+            {days.map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+        </div>
       </header>
 
       {loading ? (
