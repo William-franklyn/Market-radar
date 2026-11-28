@@ -28,3 +28,11 @@ export interface ScorecardRow extends ScoreRow {
   beat_market: number;
   hit: boolean | null;
 }
+
+export interface PriceRow {
+  date: string;
+  ticker: string;
+  open: number;
+  close: number;
+  day_return: number;
+}
