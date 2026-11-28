@@ -8,6 +8,7 @@ import { Headlines } from "./components/Headlines";
 import { Analysis } from "./components/Analysis";
 import { TodaysPick } from "./components/TodaysPick";
 import { Prices } from "./components/Prices";
+import { PaperTrading } from "./components/PaperTrading";
 
 export default function App() {
   const [scores, setScores] = useState<ScoreRow[]>([]);
@@ -68,6 +69,7 @@ export default function App() {
           <Leaderboard rows={today} />
           <ScoreChart rows={scores} />
           <Headlines rows={news} />
+          <PaperTrading rows={card} />
           <Analysis rows={card} />
         </main>
       )}
