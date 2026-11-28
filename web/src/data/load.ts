@@ -1,6 +1,6 @@
 // Downloads the CSV files from the GitHub repo and turns them into typed rows.
 import Papa from "papaparse";
-import type { NewsRow, ScoreRow, ScorecardRow } from "../types";
+import type { NewsRow, PriceRow, ScoreRow, ScorecardRow } from "../types";
 
 const BASE = "https://raw.githubusercontent.com/William-franklyn/Market-radar/main/data";
 
@@ -44,6 +44,10 @@ export async function loadScorecard(): Promise<ScorecardRow[]> {
     pick_eligible: toBool(r.pick_eligible) ?? false,
     hit: toBool(r.hit),
   }));
+}
+
+export async function loadPrices(): Promise<PriceRow[]> {
+  return loadCsv<PriceRow>("prices.csv");
 }
 
 // Asks GitHub when the morning scan last saved data.
