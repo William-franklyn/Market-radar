@@ -8,3 +8,25 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-11-27,GOOG,-0.112,1,0,0.4,Alphabet Inc.,False,False
 2026-11-27,GOOGL,-0.144,1,0,0.8,Alphabet Inc.,False,False
 2026-11-27,AAPL,-0.255,12,1,0.283,Apple Inc.,True,False
+2026-11-30,TSLA,7.973,85,15,0.524,"Tesla, Inc. ",True,True
+2026-11-30,SMMT,0.9,1,1,0.8,Summit Therapeutics Inc. ,False,False
+2026-11-30,TRGP,0.72,1,1,0.8,"Targa Resources, Inc. Common S",False,False
+2026-11-30,MU,0.498,4,1,0.325,"Micron Technology, Inc.",False,False
+2026-11-30,AMZN,0.445,3,2,0.533,"Amazon.com, Inc.",False,True
+2026-11-30,MSFT,0.375,2,1,0.25,Microsoft Corporation,False,False
+2026-11-30,MCHP,0.315,1,1,0.8,Microchip Technology Incorpora,False,False
+2026-11-30,FCNCA,0.133,1,0,0.9,"First Citizens BancShares, Inc",False,False
+2026-11-30,AAPL,0.129,57,3,0.186,Apple Inc.,True,True
+2026-11-30,WMT,0.116,1,1,0.1,Walmart Inc.,False,False
+2026-11-30,RIO,0.08,1,0,0.6,Rio Tinto Plc Common Stock,False,False
+2026-11-30,LOGI,0.08,2,1,0.3,Logitech International S.A.,False,False
+2026-11-30,PLTR,0.056,1,0,0.4,Palantir Technologies Inc.,False,False
+2026-11-30,DELL,0.044,1,0,0.1,Dell Technologies Inc. Class C,False,False
+2026-11-30,SPCX,0.0,1,1,0.1,Space Exploration Technologies,False,False
+2026-11-30,AMD,0.0,1,0,0.0,"Advanced Micro Devices, Inc.",False,False
+2026-11-30,BE,0.0,1,0,0.0,Bloom Energy Corporation Class,False,False
+2026-11-30,QCOM,-0.028,1,0,0.4,QUALCOMM Incorporated,False,False
+2026-11-30,GOOGL,-0.03,1,0,0.5,Alphabet Inc.,False,False
+2026-11-30,DAL,-0.136,1,0,0.7,"Delta Air Lines, Inc. Common S",False,False
+2026-11-30,AVGO,-0.195,4,1,0.4,Broadcom Inc.,False,False
+2026-11-30,NVDA,-1.717,95,33,0.287,NVIDIA Corporation,True,True
