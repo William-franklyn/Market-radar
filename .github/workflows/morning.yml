@@ -2,34 +2,40 @@ name: Morning scan
 
 on:
   schedule:
-    # GitHub uses UTC time. These two cover 8:30 a.m. Eastern in both
-    # winter and summer time. The check below runs only the right one.
-    - cron: "30 12 * * 1-5"
-    - cron: "30 13 * * 1-5"
-  workflow_dispatch:   # adds a "Run workflow" button for manual runs
+    # GitHub often starts scheduled jobs late or drops them, so we try several
+    # times between about 8:15 and 9:20 a.m. Eastern. Odd minutes are less busy.
+    - cron: "17 12-14 * * 1-5"
+    - cron: "47 12-14 * * 1-5"
+  workflow_dispatch: # adds a "Run workflow" button for manual runs
 
 permissions:
-  contents: write      # lets the job save the history file back to the repo
+  contents: write # lets the job save the data files back to the repo
 
 jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Only run before the market opens (8:00 to 9:29 a.m. Eastern)
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Decide whether to run
         id: gate
         run: |
+          TODAY=$(TZ=America/New_York date +%Y-%m-%d)
           H=$(TZ=America/New_York date +%H)
           M=$(TZ=America/New_York date +%M)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "08" ] || { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run."
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          elif grep -q "$TODAY" data/daily_scores.csv 2>/dev/null; then
+            echo "Already scanned today, skipping."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "$H" = "08" ] || { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; then
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Not 8 a.m. Eastern right now, skipping."
+            echo "Not between 8:00 and 9:29 a.m. Eastern, skipping."
             echo "go=false" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Get the code
-        if: steps.gate.outputs.go == 'true'
-        uses: actions/checkout@v4
 
       - name: Set up Python
         if: steps.gate.outputs.go == 'true'
@@ -49,13 +55,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}
         run: python radar.py
+
       - name: Check past scores against real prices
         if: steps.gate.outputs.go == 'true'
         run: python scorecard.py
+
       - name: Save recent prices for the website
         if: steps.gate.outputs.go == 'true'
         run: python prices.py
-        
 
       - name: Save today's scores to the repo
         if: steps.gate.outputs.go == 'true'
