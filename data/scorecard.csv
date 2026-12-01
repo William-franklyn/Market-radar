@@ -1,23 +1,41 @@
 date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick_eligible,day_return,market_return,beat_market,hit
-2026-11-30,TSLA,7.973,85,15,0.524,"Tesla, Inc. ",True,True,-0.01815,0.00041,-0.01856,False
-2026-11-30,SMMT,0.9,1,1,0.8,Summit Therapeutics Inc. ,False,False,0.16921,0.00041,0.1688,True
-2026-11-30,TRGP,0.72,1,1,0.8,"Targa Resources, Inc. Common S",False,False,0.01924,0.00041,0.01883,True
-2026-11-30,MU,0.498,4,1,0.325,"Micron Technology, Inc.",False,False,0.02025,0.00041,0.01984,True
-2026-11-30,AMZN,0.445,3,2,0.533,"Amazon.com, Inc.",False,True,0.00204,0.00041,0.00163,True
-2026-11-30,MSFT,0.375,2,1,0.25,Microsoft Corporation,False,False,-0.00352,0.00041,-0.00393,False
-2026-11-30,MCHP,0.315,1,1,0.8,Microchip Technology Incorpora,False,False,-0.02244,0.00041,-0.02285,False
-2026-11-30,FCNCA,0.133,1,0,0.9,"First Citizens BancShares, Inc",False,False,-0.01391,0.00041,-0.01432,False
-2026-11-30,AAPL,0.129,57,3,0.186,Apple Inc.,True,True,-0.01195,0.00041,-0.01236,False
-2026-11-30,WMT,0.116,1,1,0.1,Walmart Inc.,False,False,-0.0296,0.00041,-0.03001,False
-2026-11-30,RIO,0.08,1,0,0.6,Rio Tinto Plc Common Stock,False,False,-0.00019,0.00041,-0.0006,False
-2026-11-30,LOGI,0.08,2,1,0.3,Logitech International S.A.,False,False,-0.02041,0.00041,-0.02082,False
-2026-11-30,PLTR,0.056,1,0,0.4,Palantir Technologies Inc.,False,False,-0.00923,0.00041,-0.00964,False
-2026-11-30,DELL,0.044,1,0,0.1,Dell Technologies Inc. Class C,False,False,0.01387,0.00041,0.01346,True
-2026-11-30,SPCX,0.0,1,1,0.1,Space Exploration Technologies,False,False,0.03329,0.00041,0.03288,
-2026-11-30,AMD,0.0,1,0,0.0,"Advanced Micro Devices, Inc.",False,False,-0.00545,0.00041,-0.00586,
-2026-11-30,BE,0.0,1,0,0.0,Bloom Energy Corporation Class,False,False,0.04199,0.00041,0.04158,
-2026-11-30,QCOM,-0.028,1,0,0.4,QUALCOMM Incorporated,False,False,-0.0267,0.00041,-0.02711,True
-2026-11-30,GOOGL,-0.03,1,0,0.5,Alphabet Inc.,False,False,0.0368,0.00041,0.03639,False
-2026-11-30,DAL,-0.136,1,0,0.7,"Delta Air Lines, Inc. Common S",False,False,-0.00095,0.00041,-0.00136,True
-2026-11-30,AVGO,-0.195,4,1,0.4,Broadcom Inc.,False,False,0.00644,0.00041,0.00603,False
-2026-11-30,NVDA,-1.717,95,33,0.287,NVIDIA Corporation,True,True,0.01866,0.00041,0.01825,False
+2026-11-30,TSLA,7.973,85,15,0.524,"Tesla, Inc. ",True,True,-0.00311,0.00149,-0.0046,False
+2026-11-30,SMMT,0.9,1,1,0.8,Summit Therapeutics Inc. ,False,False,0.19217,0.00149,0.19068,True
+2026-11-30,TRGP,0.72,1,1,0.8,"Targa Resources, Inc. Common S",False,False,0.0178,0.00149,0.01632,True
+2026-11-30,MU,0.498,4,1,0.325,"Micron Technology, Inc.",False,False,0.02328,0.00149,0.02179,True
+2026-11-30,AMZN,0.445,3,2,0.533,"Amazon.com, Inc.",False,True,0.00799,0.00149,0.0065,True
+2026-11-30,MSFT,0.375,2,1,0.25,Microsoft Corporation,False,False,-0.01377,0.00149,-0.01525,False
+2026-11-30,MCHP,0.315,1,1,0.8,Microchip Technology Incorpora,False,False,-0.00386,0.00149,-0.00535,False
+2026-11-30,FCNCA,0.133,1,0,0.9,"First Citizens BancShares, Inc",False,False,-0.0139,0.00149,-0.01539,False
+2026-11-30,AAPL,0.129,57,3,0.186,Apple Inc.,True,True,-0.01406,0.00149,-0.01555,False
+2026-11-30,WMT,0.116,1,1,0.1,Walmart Inc.,False,False,-0.02211,0.00149,-0.0236,False
+2026-11-30,RIO,0.08,1,0,0.6,Rio Tinto Plc Common Stock,False,False,0.00181,0.00149,0.00033,True
+2026-11-30,LOGI,0.08,2,1,0.3,Logitech International S.A.,False,False,-0.02217,0.00149,-0.02366,False
+2026-11-30,PLTR,0.056,1,0,0.4,Palantir Technologies Inc.,False,False,-0.02878,0.00149,-0.03027,False
+2026-11-30,DELL,0.044,1,0,0.1,Dell Technologies Inc. Class C,False,False,0.00854,0.00149,0.00705,True
+2026-11-30,SPCX,0.0,1,1,0.1,Space Exploration Technologies,False,False,0.0493,0.00149,0.04781,
+2026-11-30,AMD,0.0,1,0,0.0,"Advanced Micro Devices, Inc.",False,False,-0.01499,0.00149,-0.01648,
+2026-11-30,BE,0.0,1,0,0.0,Bloom Energy Corporation Class,False,False,0.14427,0.00149,0.14278,
+2026-11-30,QCOM,-0.028,1,0,0.4,QUALCOMM Incorporated,False,False,-0.05913,0.00149,-0.06062,True
+2026-11-30,GOOGL,-0.03,1,0,0.5,Alphabet Inc.,False,False,0.05997,0.00149,0.05848,False
+2026-11-30,DAL,-0.136,1,0,0.7,"Delta Air Lines, Inc. Common S",False,False,-0.00793,0.00149,-0.00942,True
+2026-11-30,AVGO,-0.195,4,1,0.4,Broadcom Inc.,False,False,0.00393,0.00149,0.00244,False
+2026-11-30,NVDA,-1.717,95,33,0.287,NVIDIA Corporation,True,True,0.0355,0.00149,0.03401,False
+2026-12-01,NVDA,8.63,76,36,0.37,NVIDIA Corporation,True,True,0.00363,0.00351,0.00012,True
+2026-12-01,TSLA,2.167,31,7,0.394,"Tesla, Inc. ",True,True,0.01333,0.00351,0.00983,True
+2026-12-01,META,0.42,3,2,0.267,"Meta Platforms, Inc.",False,True,0.0249,0.00351,0.02139,True
+2026-12-01,SPCX,0.28,1,1,0.6,Space Exploration Technologies,False,False,0.00176,0.00351,-0.00175,True
+2026-12-01,AMZN,0.258,3,1,0.1,"Amazon.com, Inc.",False,False,0.00783,0.00351,0.00432,True
+2026-12-01,AMD,0.084,1,1,0.2,"Advanced Micro Devices, Inc.",False,False,0.04407,0.00351,0.04056,True
+2026-12-01,AVGO,0.084,1,1,0.2,Broadcom Inc.,False,False,0.02727,0.00351,0.02377,True
+2026-12-01,WMT,0.077,1,1,0.1,Walmart Inc.,False,False,-0.01057,0.00351,-0.01408,False
+2026-12-01,MRVL,0.077,1,1,0.1,"Marvell Technology, Inc.",False,False,0.01057,0.00351,0.00706,True
+2026-12-01,GOOGL,0.06,2,0,0.15,Alphabet Inc.,False,False,0.0079,0.00351,0.00439,True
+2026-12-01,MSFT,0.0,1,0,0.1,Microsoft Corporation,False,False,-0.01487,0.00351,-0.01838,
+2026-12-01,HD,-0.084,1,0,0.4,"Home Depot, Inc. (The) Common ",False,False,0.01754,0.00351,0.01404,False
+2026-12-01,MCD,-0.096,1,0,0.2,McDonald's Corporation Common ,False,False,-0.00638,0.00351,-0.00989,True
+2026-12-01,GE,-0.24,1,0,0.5,GE Aerospace Common Stock,False,False,0.00248,0.00351,-0.00103,False
+2026-12-01,JPM,-0.256,1,0,0.6,JP Morgan Chase & Co. Common S,False,False,-0.00148,0.00351,-0.00498,True
+2026-12-01,COST,-0.316,2,0,0.4,Costco Wholesale Corporation,False,False,0.00035,0.00351,-0.00316,False
+2026-12-01,AAPL,-0.933,37,1,0.186,Apple Inc.,True,False,-0.00172,0.00351,-0.00523,True
+2026-12-01,F,-1.49,2,2,0.65,Ford Motor Company Common Stoc,False,True,-0.0098,0.00351,-0.01331,True

@@ -30,3 +30,23 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-11-30,DAL,-0.136,1,0,0.7,"Delta Air Lines, Inc. Common S",False,False
 2026-11-30,AVGO,-0.195,4,1,0.4,Broadcom Inc.,False,False
 2026-11-30,NVDA,-1.717,95,33,0.287,NVIDIA Corporation,True,True
+2026-12-01,NVDA,8.63,76,36,0.37,NVIDIA Corporation,True,True
+2026-12-01,TSLA,2.167,31,7,0.394,"Tesla, Inc. ",True,True
+2026-12-01,META,0.42,3,2,0.267,"Meta Platforms, Inc.",False,True
+2026-12-01,SPCX,0.28,1,1,0.6,Space Exploration Technologies,False,False
+2026-12-01,AMZN,0.258,3,1,0.1,"Amazon.com, Inc.",False,False
+2026-12-01,BRK.A,0.164,2,0,0.15,Berkshire Hathaway Inc. Common,False,False
+2026-12-01,BRK.B,0.164,2,0,0.15,Berkshire Hathaway Inc. New Co,False,False
+2026-12-01,AMD,0.084,1,1,0.2,"Advanced Micro Devices, Inc.",False,False
+2026-12-01,AVGO,0.084,1,1,0.2,Broadcom Inc.,False,False
+2026-12-01,WMT,0.077,1,1,0.1,Walmart Inc.,False,False
+2026-12-01,MRVL,0.077,1,1,0.1,"Marvell Technology, Inc.",False,False
+2026-12-01,GOOGL,0.06,2,0,0.15,Alphabet Inc.,False,False
+2026-12-01,MSFT,0.0,1,0,0.1,Microsoft Corporation,False,False
+2026-12-01,HD,-0.084,1,0,0.4,"Home Depot, Inc. (The) Common ",False,False
+2026-12-01,MCD,-0.096,1,0,0.2,McDonald's Corporation Common ,False,False
+2026-12-01,GE,-0.24,1,0,0.5,GE Aerospace Common Stock,False,False
+2026-12-01,JPM,-0.256,1,0,0.6,JP Morgan Chase & Co. Common S,False,False
+2026-12-01,COST,-0.316,2,0,0.4,Costco Wholesale Corporation,False,False
+2026-12-01,AAPL,-0.933,37,1,0.186,Apple Inc.,True,False
+2026-12-01,F,-1.49,2,2,0.65,Ford Motor Company Common Stoc,False,True
