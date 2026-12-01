@@ -6,7 +6,29 @@ import { pct } from "../format";
 const MIN_SCORE = 0.5;
 // Trading cost per trade (buy + sell), as a fraction. 0.001 = 0.1%.
 const COST = 0.001;
-const START = 10000; // pretend starting money in dollars
+const START = 10000; // pretend starting money for EACH strategy, in dollars
+
+// Stocks that pass the safety rules on one day, best score first.
+function eligible(rows: ScorecardRow[]): ScorecardRow[] {
+  return rows
+    .filter((r) => r.pick_eligible && r.score >= MIN_SCORE)
+    .sort((a, b) => b.score - a.score);
+}
+
+// One day's return for a basket with a number of equal slots.
+// Each filled slot pays the trading cost; empty slots stay in cash (0% return).
+function basketReturn(picks: ScorecardRow[], slots: number): number {
+  const used = picks.slice(0, slots);
+  return used.reduce((sum, r) => sum + (r.day_return - COST), 0) / slots;
+}
+
+interface Summary {
+  name: string;
+  value: number;
+  tradeDays: number;
+  wins: number | null;
+  color: string;
+}
 
 export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
   // Group the checked rows by day.
@@ -14,39 +36,67 @@ export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
   for (const r of rows) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r]);
   const days = [...byDay.keys()].sort();
 
-  let strategy = START;
+  let top1 = START;
+  let top3 = START;
   let market = START;
-  let trades = 0;
-  let wins = 0;
-  const data: { date: string; Strategy: number; Market: number }[] = [];
+  let tradeDays = 0;
+  let top1Wins = 0;
+  let top3Wins = 0;
+  const data: { date: string; "Top pick": number; "Top 3": number; Market: number }[] = [];
 
   for (const d of days) {
     const dayRows = byDay.get(d)!;
-    const pick = dayRows
-      .filter((r) => r.pick_eligible && r.score >= MIN_SCORE)
-      .sort((a, b) => b.score - a.score)[0];
-    if (pick) {
-      const result = pick.day_return - COST; // buy at the open, sell at the close
-      strategy *= 1 + result;
-      trades += 1;
-      if (result > 0) wins += 1;
-    } // no pick = stay in cash that day
+    const picks = eligible(dayRows);
+    if (picks.length > 0) {
+      const r1 = basketReturn(picks, 1);
+      const r3 = basketReturn(picks, 3);
+      top1 *= 1 + r1;
+      top3 *= 1 + r3;
+      tradeDays += 1;
+      if (r1 > 0) top1Wins += 1;
+      if (r3 > 0) top3Wins += 1;
+    } // no pick = both strategies stay in cash that day
     market *= 1 + dayRows[0].market_return; // SPY that day
-    data.push({ date: d, Strategy: Math.round(strategy), Market: Math.round(market) });
+    data.push({ date: d, "Top pick": Math.round(top1), "Top 3": Math.round(top3), Market: Math.round(market) });
   }
+
+  const summary: Summary[] = [
+    { name: "Top pick", value: top1, tradeDays, wins: top1Wins, color: "#f0b429" },
+    { name: "Top 3 (equal split)", value: top3, tradeDays, wins: top3Wins, color: "#4ea8ff" },
+    { name: "Market (SPY)", value: market, tradeDays: days.length, wins: null, color: "#6e7681" },
+  ];
 
   return (
     <div className="panel span-12">
-      <h2>Paper trading · ${START.toLocaleString()} pretend money · {pct(COST, 1)} cost per trade</h2>
+      <h2>Paper trading · ${START.toLocaleString()} per strategy · {pct(COST, 1)} cost per trade</h2>
       {data.length === 0 ? (
-        <div className="sub">No finished trading days yet. The first results come after Monday's close.</div>
+        <div className="sub">No finished trading days yet.</div>
       ) : (
         <>
-          <div className="sub" style={{ marginBottom: 8 }}>
-            Strategy: ${Math.round(strategy).toLocaleString()} ({pct(strategy / START - 1, 1)}) ·
-            Market (SPY): ${Math.round(market).toLocaleString()} ({pct(market / START - 1, 1)}) ·
-            {trades} trades, {wins} wins
-          </div>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th className="num">Value</th>
+                <th className="num">Return</th>
+                <th className="num">Days traded</th>
+                <th className="num">Winning days</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summary.map((s) => (
+                <tr key={s.name}>
+                  <td style={{ color: s.color, fontWeight: 600 }}>{s.name}</td>
+                  <td className="num">${Math.round(s.value).toLocaleString()}</td>
+                  <td className={`num ${s.value > START ? "up" : s.value < START ? "down" : "flat"}`}>
+                    {s.value > START ? "+" : ""}{pct(s.value / START - 1, 2)}
+                  </td>
+                  <td className="num">{s.tradeDays}</td>
+                  <td className="num">{s.wins === null ? "-" : s.wins}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={data}>
               <CartesianGrid stroke="#1f2833" />
@@ -54,8 +104,9 @@ export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
               <YAxis stroke="#6e7681" fontSize={11} domain={["auto", "auto"]} />
               <Tooltip contentStyle={{ background: "#11161f", border: "1px solid #1f2833" }} />
               <Legend />
-              <Line type="monotone" dataKey="Strategy" stroke="#f0b429" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="Market" stroke="#6e7681" strokeWidth={1} dot={false} />
+              <Line type="monotone" dataKey="Top pick" stroke="#f0b429" strokeWidth={2} dot />
+              <Line type="monotone" dataKey="Top 3" stroke="#4ea8ff" strokeWidth={2} dot />
+              <Line type="monotone" dataKey="Market" stroke="#6e7681" strokeWidth={1} dot />
             </LineChart>
           </ResponsiveContainer>
         </>
