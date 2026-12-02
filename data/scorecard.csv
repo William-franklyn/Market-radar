@@ -21,21 +21,47 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-11-30,DAL,-0.136,1,0,0.7,"Delta Air Lines, Inc. Common S",False,False,-0.00793,0.00149,-0.00942,True
 2026-11-30,AVGO,-0.195,4,1,0.4,Broadcom Inc.,False,False,0.00393,0.00149,0.00244,False
 2026-11-30,NVDA,-1.717,95,33,0.287,NVIDIA Corporation,True,True,0.0355,0.00149,0.03401,False
-2026-12-01,NVDA,8.63,76,36,0.37,NVIDIA Corporation,True,True,0.00363,0.00351,0.00012,True
-2026-12-01,TSLA,2.167,31,7,0.394,"Tesla, Inc. ",True,True,0.01333,0.00351,0.00983,True
-2026-12-01,META,0.42,3,2,0.267,"Meta Platforms, Inc.",False,True,0.0249,0.00351,0.02139,True
-2026-12-01,SPCX,0.28,1,1,0.6,Space Exploration Technologies,False,False,0.00176,0.00351,-0.00175,True
-2026-12-01,AMZN,0.258,3,1,0.1,"Amazon.com, Inc.",False,False,0.00783,0.00351,0.00432,True
-2026-12-01,AMD,0.084,1,1,0.2,"Advanced Micro Devices, Inc.",False,False,0.04407,0.00351,0.04056,True
-2026-12-01,AVGO,0.084,1,1,0.2,Broadcom Inc.,False,False,0.02727,0.00351,0.02377,True
-2026-12-01,WMT,0.077,1,1,0.1,Walmart Inc.,False,False,-0.01057,0.00351,-0.01408,False
-2026-12-01,MRVL,0.077,1,1,0.1,"Marvell Technology, Inc.",False,False,0.01057,0.00351,0.00706,True
-2026-12-01,GOOGL,0.06,2,0,0.15,Alphabet Inc.,False,False,0.0079,0.00351,0.00439,True
-2026-12-01,MSFT,0.0,1,0,0.1,Microsoft Corporation,False,False,-0.01487,0.00351,-0.01838,
-2026-12-01,HD,-0.084,1,0,0.4,"Home Depot, Inc. (The) Common ",False,False,0.01754,0.00351,0.01404,False
-2026-12-01,MCD,-0.096,1,0,0.2,McDonald's Corporation Common ,False,False,-0.00638,0.00351,-0.00989,True
-2026-12-01,GE,-0.24,1,0,0.5,GE Aerospace Common Stock,False,False,0.00248,0.00351,-0.00103,False
-2026-12-01,JPM,-0.256,1,0,0.6,JP Morgan Chase & Co. Common S,False,False,-0.00148,0.00351,-0.00498,True
-2026-12-01,COST,-0.316,2,0,0.4,Costco Wholesale Corporation,False,False,0.00035,0.00351,-0.00316,False
-2026-12-01,AAPL,-0.933,37,1,0.186,Apple Inc.,True,False,-0.00172,0.00351,-0.00523,True
-2026-12-01,F,-1.49,2,2,0.65,Ford Motor Company Common Stoc,False,True,-0.0098,0.00351,-0.01331,True
+2026-12-01,NVDA,8.63,76,36,0.37,NVIDIA Corporation,True,True,-0.00236,0.0048,-0.00716,False
+2026-12-01,TSLA,2.167,31,7,0.394,"Tesla, Inc. ",True,True,0.01606,0.0048,0.01126,True
+2026-12-01,META,0.42,3,2,0.267,"Meta Platforms, Inc.",False,True,0.02228,0.0048,0.01748,True
+2026-12-01,SPCX,0.28,1,1,0.6,Space Exploration Technologies,False,False,-0.01221,0.0048,-0.01701,False
+2026-12-01,AMZN,0.258,3,1,0.1,"Amazon.com, Inc.",False,False,0.03257,0.0048,0.02777,True
+2026-12-01,AMD,0.084,1,1,0.2,"Advanced Micro Devices, Inc.",False,False,0.05634,0.0048,0.05154,True
+2026-12-01,AVGO,0.084,1,1,0.2,Broadcom Inc.,False,False,0.02812,0.0048,0.02332,True
+2026-12-01,WMT,0.077,1,1,0.1,Walmart Inc.,False,False,-0.01516,0.0048,-0.01996,False
+2026-12-01,MRVL,0.077,1,1,0.1,"Marvell Technology, Inc.",False,False,0.02776,0.0048,0.02296,True
+2026-12-01,GOOGL,0.06,2,0,0.15,Alphabet Inc.,False,False,0.01588,0.0048,0.01108,True
+2026-12-01,MSFT,0.0,1,0,0.1,Microsoft Corporation,False,False,-0.01825,0.0048,-0.02305,
+2026-12-01,HD,-0.084,1,0,0.4,"Home Depot, Inc. (The) Common ",False,False,0.00689,0.0048,0.00209,False
+2026-12-01,MCD,-0.096,1,0,0.2,McDonald's Corporation Common ,False,False,-0.01142,0.0048,-0.01622,True
+2026-12-01,GE,-0.24,1,0,0.5,GE Aerospace Common Stock,False,False,0.01204,0.0048,0.00724,False
+2026-12-01,JPM,-0.256,1,0,0.6,JP Morgan Chase & Co. Common S,False,False,-0.00255,0.0048,-0.00735,True
+2026-12-01,COST,-0.316,2,0,0.4,Costco Wholesale Corporation,False,False,0.00145,0.0048,-0.00335,False
+2026-12-01,AAPL,-0.933,37,1,0.186,Apple Inc.,True,False,0.00057,0.0048,-0.00423,False
+2026-12-01,F,-1.49,2,2,0.65,Ford Motor Company Common Stoc,False,True,0.00571,0.0048,0.00091,False
+2026-12-02,TSLA,2.187,30,4,0.433,"Tesla, Inc. ",True,True,-0.00033,0.0043,-0.00463,False
+2026-12-02,AMZN,0.925,2,2,0.4,"Amazon.com, Inc.",False,True,0.00128,0.0043,-0.00301,True
+2026-12-02,UBER,0.64,1,1,0.6,"Uber Technologies, Inc. Common",False,False,-0.00083,0.0043,-0.00512,False
+2026-12-02,ALGT,0.325,1,1,0.3,Allegiant Travel Company,False,False,-0.00799,0.0043,-0.01228,False
+2026-12-02,INTC,0.266,1,0,0.9,Intel Corporation,False,False,0.00164,0.0043,-0.00265,True
+2026-12-02,AMD,0.21,1,1,0.2,"Advanced Micro Devices, Inc.",False,False,0.03116,0.0043,0.02687,True
+2026-12-02,AAPL,0.182,19,0,0.221,Apple Inc.,True,False,-0.00247,0.0043,-0.00677,False
+2026-12-02,WMT,0.11,1,0,0.1,Walmart Inc.,False,False,0.00724,0.0043,0.00295,True
+2026-12-02,KO,0.1,2,0,0.0,Coca-Cola Company (The) Common,False,False,0.00413,0.0043,-0.00017,True
+2026-12-02,ADP,0.0,2,2,0.0,"Automatic Data Processing, Inc",False,True,0.00528,0.0043,0.00098,
+2026-12-02,ASAN,0.0,1,1,0.0,"Asana, Inc. Class A Common Sto",False,False,0.03343,0.0043,0.02913,
+2026-12-02,AMGN,0.0,1,1,0.0,Amgen Inc.,False,False,0.0192,0.0043,0.01491,
+2026-12-02,ASML,0.0,1,0,0.0,ASML Holding N.V.,False,False,-0.00065,0.0043,-0.00494,
+2026-12-02,IBM,0.0,1,0,0.0,International Business Machine,False,False,0.00419,0.0043,-0.0001,
+2026-12-02,LUV,0.0,1,1,0.0,Southwest Airlines Company Com,False,False,0.00692,0.0043,0.00263,
+2026-12-02,SJM,-0.12,1,0,0.5,The J.M. Smucker Company Commo,False,False,0.00019,0.0043,-0.0041,False
+2026-12-02,MU,-0.144,1,0,0.8,"Micron Technology, Inc.",False,False,0.06257,0.0043,0.05827,False
+2026-12-02,STX,-0.144,1,0,0.8,Seagate Technology Holdings PL,False,False,0.05519,0.0043,0.05089,False
+2026-12-02,GOOGL,-0.153,1,0,0.7,Alphabet Inc.,False,False,-0.00922,0.0043,-0.01351,True
+2026-12-02,DPZ,-0.168,1,1,0.2,Domino's Pizza Inc,False,False,-0.01282,0.0043,-0.01712,True
+2026-12-02,M,-0.3,1,1,0.2,Macy's Inc Common Stock,False,False,-0.05674,0.0043,-0.06103,True
+2026-12-02,MRVL,-0.315,2,2,0.25,"Marvell Technology, Inc.",False,True,0.05444,0.0043,0.05014,False
+2026-12-02,OKTA,-0.42,3,3,0.133,"Okta, Inc.",False,True,0.00949,0.0043,0.0052,False
+2026-12-02,MSFT,-0.56,1,1,0.6,Microsoft Corporation,False,False,-0.00487,0.0043,-0.00917,True
+2026-12-02,F,-0.878,2,1,0.55,Ford Motor Company Common Stoc,False,False,-0.01828,0.0043,-0.02257,True
+2026-12-02,NVDA,-4.621,67,24,0.393,NVIDIA Corporation,True,True,-0.00683,0.0043,-0.01112,True
