@@ -5,6 +5,18 @@ import os
 
 import pandas as pd
 import yfinance as yf
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+
+
+def finished(day):
+    """True only if that trading day is over, so its closing price is final.
+    During the day, Yahoo reports the current price as the "close", which would give fake results."""
+    now = datetime.now(ET)
+    today = pd.Timestamp(now.date())
+    return day < today or (day == today and now.hour >= 17)
 
 TICKERS = ["AAPL", "NVDA", "TSLA", "SPY"]
 OUT_FILE = os.path.join("data", "prices.csv")
@@ -23,6 +35,8 @@ def main():
             continue
         p.index = pd.to_datetime(p.index).tz_localize(None).normalize()
         for day, r in p.iterrows():
+            if not finished(day):
+                continue  # still trading, so the "close" is only the current price
             rows.append({
                 "date": day.strftime("%Y-%m-%d"),
                 "ticker": t,

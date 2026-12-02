@@ -96,12 +96,17 @@ def collect_news(since):
             if published < since:
                 continue
             source = item.get("source", {}).get("title") or feed_name
-            rows.append({"published": published, "source": source, "title": item.title, "link": item.link})
+            rows.append({
+                "published": published, "source": source, "title": item.title, "link": item.link,
+                # True if the story only came in through our extra watchlist searches
+                "from_search": feed_name.startswith("Google News: "),
+            })
     df = pd.DataFrame(rows)
     if df.empty:
         return df
     df["key"] = df["title"].map(clean_title)
-    df = df.sort_values("published").drop_duplicates("key").drop(columns="key")
+    # If a story came in through both a general feed and a watchlist search, keep the general one
+    df = df.sort_values(["published", "from_search"]).drop_duplicates("key").drop(columns="key")
     return df.sort_values("published", ascending=False).reset_index(drop=True)
 
 
@@ -146,10 +151,11 @@ def ask_llama(prompt):
 
 
 PROMPT = """You are a financial news analyst. For each numbered headline, return:
-- "tickers": US stock tickers of public companies the story is mainly about (max 3). [] if none or if it is general news. Private companies (for example SpaceX, OpenAI, Stripe) get no ticker, never a similar-sounding one. But if a private company is in a story with a public company, still give the public company's ticker (for example "OpenAI sues Apple" gives ["AAPL"]).
+- "tickers": US stock tickers of public companies the story is mainly about (max 3). [] if none or if it is general news. Private companies (for example OpenAI, Stripe) get no ticker, never a similar-sounding one. But if a private company is in a story with a public company, still give the public company's ticker (for example "OpenAI sues Apple" gives ["AAPL"]).
 - Judge "sentiment" from the point of view of the tickers you listed (for example being sued is bad for the company being sued).
 - "sentiment": from -1.0 (very bad for those companies) to 1.0 (very good). 0 if neutral or unclear.
 - "surprise": from 0.0 (old news, routine, opinion, listicle) to 1.0 (major unexpected event like an acquisition, lawsuit, earnings surprise, CEO change).
+- A headline that only reports a price move that already happened ("Tesla stock up 5% this week") is not news: give it sentiment 0 and surprise 0.
 
 Headlines:
 {lines}
@@ -212,32 +218,58 @@ def score_headlines(df, batch_size=10):
 
 
 # ---------- 3. Weights: one score per company ----------
+# Different share classes of one company count as one company, so a story is not counted twice.
+SAME_COMPANY = {"BRK.A": "BRK.B", "GOOG": "GOOGL", "FOX": "FOXA", "NWS": "NWSA", "UA": "UAA"}
+
+# Rules for the daily pick. Any US stock can win; the watchlist gets no head start.
+MIN_INDEPENDENT_TRUSTED = 2  # trusted stories from the general feeds, not our watchlist searches
+MIN_AVG_SCORE = 0.3          # average story score; one strong story can beat many weak ones
+SURPRISE_WEIGHT = 0.75       # how much surprise matters (was 0.5): unexpected news moves prices most
+
+
 def company_scores(df):
     df = df.copy()
     df["trust"] = df["source"].map(source_weight)
-    # A story counts more if the source is trusted and the news is surprising
-    df["story_score"] = df["sentiment"] * df["trust"] * (0.5 + 0.5 * df["surprise"])
+    # A story counts more if the source is trusted and the news is surprising.
+    # With SURPRISE_WEIGHT = 0.75, fully expected news counts 25% and a total shock counts 100%.
+    df["story_score"] = df["sentiment"] * df["trust"] * ((1 - SURPRISE_WEIGHT) + SURPRISE_WEIGHT * df["surprise"])
+    df["trusted"] = df["trust"] >= 0.7
+    df["independent_trusted"] = df["trusted"] & ~df["from_search"]
+
     per_company = df[df["tickers"].str.len() > 0].explode("tickers").rename(columns={"tickers": "ticker"})
+    per_company["ticker"] = per_company["ticker"].replace(SAME_COMPANY)
+    # the index is the story number: one story tagged BRK.A and BRK.B now counts once
+    per_company = per_company.reset_index().drop_duplicates(["index", "ticker"])
+
+    columns = ["score", "avg_score", "stories", "trusted_sources", "independent_trusted", "avg_surprise"]
     if per_company.empty:
-        table = pd.DataFrame(columns=["score", "stories", "trusted_sources", "avg_surprise"])
+        table = pd.DataFrame(columns=columns)
     else:
         table = per_company.groupby("ticker").agg(
-            score=("story_score", "sum"),
+            score=("story_score", "sum"),        # total: grows with the number of stories
+            avg_score=("story_score", "mean"),   # average: fair to companies with few stories
             stories=("title", "count"),
-            trusted_sources=("trust", lambda w: int((w >= 0.7).sum())),
+            trusted_sources=("trusted", "sum"),
+            independent_trusted=("independent_trusted", "sum"),
             avg_surprise=("surprise", "mean"),
         )
     # Always include the watchlist, even with no news today
     for ticker in WATCHLIST:
         if ticker not in table.index:
-            table.loc[ticker] = [0.0, 0, 0, 0.0]
-    table[["stories", "trusted_sources"]] = table[["stories", "trusted_sources"]].astype(int)
+            table.loc[ticker] = [0.0, 0.0, 0, 0, 0, 0.0]
+    int_cols = ["stories", "trusted_sources", "independent_trusted"]
+    table[int_cols] = table[int_cols].astype(int)
     table["company"] = [US_TICKERS.get(t, "").split(" - ")[0][:30] for t in table.index]
     table["on_watchlist"] = table.index.isin(list(WATCHLIST))
-    # Safety rule for the future one-stock pick: at least 2 stories from trusted sources
-    table["pick_eligible"] = table["trusted_sources"] >= 2
+
+    # The pick: any stock with 2+ independent trusted stories and a strong average score.
+    table["pick_eligible"] = table["independent_trusted"] >= MIN_INDEPENDENT_TRUSTED
+    candidates = table[table["pick_eligible"] & (table["avg_score"] >= MIN_AVG_SCORE)]
+    order = candidates.sort_values("avg_score", ascending=False).index
+    table["pick_rank"] = pd.Series(range(1, len(order) + 1), index=order)  # 1 = today's pick, empty = not picked
+
     table.index.name = "ticker"
-    return table.sort_values("score", ascending=False).round(3)
+    return table.sort_values("avg_score", ascending=False).round(3)
 
 
 # ---------- 4. Save to the history ----------
@@ -283,6 +315,8 @@ def main():
     print(f"Stories about a public company: {(scored['tickers'].str.len() > 0).sum()} of {len(scored)}")
     print("\nWATCHLIST\n", scores[scores["on_watchlist"]].to_string())
     print("\nTOP 15\n", scores.head(15).to_string())
+    picks = scores[scores["pick_rank"].notna()].sort_values("pick_rank")
+    print("\nTODAY'S PICK:", picks.index[0] if len(picks) else "none (no stock passed the rules)")
     save_history(scores, scored, now.strftime("%Y-%m-%d"))
 
 

@@ -10,6 +10,10 @@ export interface ScoreRow {
   company: string;
   on_watchlist: boolean;
   pick_eligible: boolean;
+  // Added Dec 2026. Older days do not have these, so they can be empty.
+  avg_score?: number | null;           // average story score
+  independent_trusted?: number | null; // trusted stories from the general feeds
+  pick_rank?: number | null;           // 1 = the day's pick, 2 = second, empty = not picked
 }
 
 export interface NewsRow {

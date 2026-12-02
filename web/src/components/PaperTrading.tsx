@@ -1,19 +1,11 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { ScorecardRow } from "../types";
 import { pct } from "../format";
+import { picksForDay } from "../pick";
 
-// Same safety rules as Today's Pick.
-const MIN_SCORE = 0.5;
 // Trading cost per trade (buy + sell), as a fraction. 0.001 = 0.1%.
 const COST = 0.001;
 const START = 10000; // pretend starting money for EACH strategy, in dollars
-
-// Stocks that pass the safety rules on one day, best score first.
-function eligible(rows: ScorecardRow[]): ScorecardRow[] {
-  return rows
-    .filter((r) => r.pick_eligible && r.score >= MIN_SCORE)
-    .sort((a, b) => b.score - a.score);
-}
 
 // One day's return for a basket with a number of equal slots.
 // Each filled slot pays the trading cost; empty slots stay in cash (0% return).
@@ -46,7 +38,7 @@ export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
 
   for (const d of days) {
     const dayRows = byDay.get(d)!;
-    const picks = eligible(dayRows);
+    const picks = picksForDay(dayRows); // same rules as Today's Pick
     if (picks.length > 0) {
       const r1 = basketReturn(picks, 1);
       const r3 = basketReturn(picks, 3);

@@ -11,6 +11,18 @@ import os
 
 import pandas as pd
 import yfinance as yf
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+
+
+def finished(day):
+    """True only if that trading day is over, so its closing price is final.
+    During the day, Yahoo reports the current price as the "close", which would give fake results."""
+    now = datetime.now(ET)
+    today = pd.Timestamp(now.date())
+    return day < today or (day == today and now.hour >= 17)
 
 HISTORY_FILE = os.path.join("data", "daily_scores.csv")
 SCORECARD_FILE = os.path.join("data", "scorecard.csv")
@@ -52,6 +64,8 @@ def main():
         if ticker not in cache:
             cache[ticker] = daily_prices(ticker, start, end)
         p = cache[ticker]
+        if not finished(day):
+            continue  # still trading, so the "close" is only the current price
         if p.empty or day not in p.index or day not in market.index:
             continue  # that day has not finished trading yet, or no price data
         day_return = p.loc[day, "Close"] / p.loc[day, "Open"] - 1

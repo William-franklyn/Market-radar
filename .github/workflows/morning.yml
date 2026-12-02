@@ -7,6 +7,8 @@ on:
     - cron: "17 12-14 * * 1-5"
     - cron: "47 12-14 * * 1-5"
   workflow_dispatch: # adds a "Run workflow" button for manual runs
+  repository_dispatch: # lets the Cloudflare alarm clock start the scan on time
+    types: [morning-scan]
 
 permissions:
   contents: write # lets the job save the data files back to the repo
