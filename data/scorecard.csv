@@ -39,3 +39,38 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-12-01,COST,-0.316,2,0,0.4,Costco Wholesale Corporation,False,False,,,,0.00145,0.0048,-0.00335,False
 2026-12-01,AAPL,-0.933,37,1,0.186,Apple Inc.,True,False,,,,0.00057,0.0048,-0.00423,False
 2026-12-01,F,-1.49,2,2,0.65,Ford Motor Company Common Stoc,False,True,,,,0.00571,0.0048,0.00091,False
+2026-12-02,UBER,0.375,1,1,0.5,"Uber Technologies, Inc. Common",False,False,0.375,1.0,,-0.00556,0.00123,-0.0068,False
+2026-12-02,ALGT,0.19,1,1,0.3,Allegiant Travel Company,False,False,0.19,1.0,,0.00104,0.00123,-0.0002,True
+2026-12-02,AMZN,0.533,3,2,0.433,"Amazon.com, Inc.",False,True,0.178,2.0,,-0.00936,0.00123,-0.01059,False
+2026-12-02,NMAX,0.132,1,0,0.4,"Newsmax, Inc. Class B Common S",False,False,0.132,0.0,,0.01224,0.00123,0.01101,True
+2026-12-02,INTC,0.186,2,0,0.35,Intel Corporation,False,False,0.093,0.0,,-0.00526,0.00123,-0.00649,False
+2026-12-02,WMT,0.08,1,0,0.2,Walmart Inc.,False,False,0.08,0.0,,-0.00401,0.00123,-0.00524,False
+2026-12-02,TSLA,2.046,31,5,0.397,"Tesla, Inc. ",True,False,0.066,1.0,,0.0111,0.00123,0.00986,True
+2026-12-02,AAPL,2.244,40,3,0.18,Apple Inc.,True,False,0.056,1.0,,-0.00318,0.00123,-0.00441,False
+2026-12-02,KO,0.094,2,0,0.05,Coca-Cola Company (The) Common,False,False,0.047,0.0,,0.00085,0.00123,-0.00039,True
+2026-12-02,DPZ,0.046,1,1,0.1,Domino's Pizza Inc,False,False,0.046,1.0,,-0.00125,0.00123,-0.00248,False
+2026-12-02,AVGO,0.077,2,2,0.2,Broadcom Inc.,False,False,0.038,1.0,,0.00094,0.00123,-0.00029,True
+2026-12-02,CEG,0.008,1,0,0.2,Constellation Energy Corporati,False,False,0.008,0.0,,0.03821,0.00123,0.03697,True
+2026-12-02,AMD,0.0,1,1,0.0,"Advanced Micro Devices, Inc.",False,False,0.0,0.0,,0.00837,0.00123,0.00714,
+2026-12-02,ADP,0.0,2,2,0.2,"Automatic Data Processing, Inc",False,True,0.0,2.0,,0.01459,0.00123,0.01335,
+2026-12-02,MDB,0.0,1,1,0.0,"MongoDB, Inc.",False,False,0.0,0.0,,-0.08304,0.00123,-0.08427,
+2026-12-02,HP,0.0,1,1,0.0,"Helmerich & Payne, Inc. Common",False,False,0.0,0.0,,-0.00323,0.00123,-0.00447,
+2026-12-02,AXP,0.0,1,0,0.0,American Express Company Commo,False,False,0.0,0.0,,0.01473,0.00123,0.01349,
+2026-12-02,ASML,0.0,1,0,0.1,ASML Holding N.V.,False,False,0.0,0.0,,-0.00146,0.00123,-0.0027,
+2026-12-02,ASAN,0.0,1,1,0.0,"Asana, Inc. Class A Common Sto",False,False,0.0,1.0,,-0.12306,0.00123,-0.1243,
+2026-12-02,AMGN,0.0,1,1,0.0,Amgen Inc.,False,False,0.0,1.0,,0.01862,0.00123,0.01739,
+2026-12-02,SPCE,0.0,1,0,0.0,"Virgin Galactic Holdings, Inc.",False,False,0.0,0.0,,0.07692,0.00123,0.07569,
+2026-12-02,RKLB,0.0,1,0,0.0,Rocket Lab Corporation,False,False,0.0,0.0,,0.02557,0.00123,0.02434,
+2026-12-02,LUV,0.0,1,1,0.0,Southwest Airlines Company Com,False,False,0.0,1.0,,0.00087,0.00123,-0.00037,
+2026-12-02,JPM,0.0,2,2,0.45,JP Morgan Chase & Co. Common S,False,True,0.0,2.0,,-0.00346,0.00123,-0.0047,
+2026-12-02,BAC,-0.013,1,0,0.1,Bank of America Corporation Co,False,False,-0.013,0.0,,-0.01202,0.00123,-0.01325,True
+2026-12-02,DIS,-0.013,1,0,0.1,Walt Disney Company (The) Comm,False,False,-0.013,0.0,,0.00482,0.00123,0.00359,False
+2026-12-02,NVDA,-3.143,69,27,0.4,NVIDIA Corporation,True,True,-0.046,13.0,,-0.00901,0.00123,-0.01025,True
+2026-12-02,GOOGL,-0.107,2,0,0.3,Alphabet Inc.,False,False,-0.054,0.0,,-0.02275,0.00123,-0.02399,True
+2026-12-02,FNF,-0.055,1,0,0.4,"Fidelity National Financial, I",False,False,-0.055,0.0,,-0.00022,0.00123,-0.00145,True
+2026-12-02,SCHW,-0.055,1,0,0.4,Charles Schwab Corporation (Th,False,False,-0.055,0.0,,-0.01807,0.00123,-0.01931,True
+2026-12-02,SJM,-0.066,1,0,0.4,The J.M. Smucker Company Commo,False,False,-0.066,0.0,,0.01376,0.00123,0.01252,False
+2026-12-02,MRVL,-0.392,3,3,0.2,"Marvell Technology, Inc.",False,True,-0.131,2.0,,0.06372,0.00123,0.06248,False
+2026-12-02,OKTA,-0.375,2,2,0.25,"Okta, Inc.",False,True,-0.188,2.0,,0.03897,0.00123,0.03774,False
+2026-12-02,M,-0.2,1,1,0.2,Macy's Inc Common Stock,False,False,-0.2,1.0,,-0.1,0.00123,-0.10123,True
+2026-12-02,F,-1.257,3,2,0.633,Ford Motor Company Common Stoc,False,True,-0.419,2.0,,-0.06824,0.00123,-0.06947,True
