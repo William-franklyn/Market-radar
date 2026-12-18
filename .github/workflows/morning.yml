@@ -2,10 +2,10 @@ name: Morning scan
 
 on:
   schedule:
-    # GitHub often starts scheduled jobs late or drops them, so we try several
-    # times between about 8:15 and 9:20 a.m. Eastern. Odd minutes are less busy.
-    - cron: "17 12-14 * * 1-5"
-    - cron: "47 12-14 * * 1-5"
+    # GitHub often starts scheduled jobs late or drops them, so we try twice
+    # an hour from about 6:15 to 11:50 a.m. Eastern. Odd minutes are less busy.
+    - cron: "17 11-16 * * 1-5"
+    - cron: "47 11-16 * * 1-5"
   workflow_dispatch: # adds a "Run workflow" button for manual runs
   repository_dispatch: # lets the Cloudflare alarm clock start the scan on time
     types: [morning-scan]
@@ -25,17 +25,17 @@ jobs:
         run: |
           TODAY=$(TZ=America/New_York date +%Y-%m-%d)
           H=$(TZ=America/New_York date +%H)
-          M=$(TZ=America/New_York date +%M)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "Manual run."
             echo "go=true" >> "$GITHUB_OUTPUT"
           elif grep -q "$TODAY" data/daily_scores.csv 2>/dev/null; then
             echo "Already scanned today, skipping."
             echo "go=false" >> "$GITHUB_OUTPUT"
-          elif [ "$H" = "08" ] || { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; then
+          elif [ "$H" -ge 6 ] && [ "$H" -lt 12 ]; then
+            echo "Inside the 6:00 to 11:59 a.m. Eastern window, running."
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Not between 8:00 and 9:29 a.m. Eastern, skipping."
+            echo "Not between 6:00 and 11:59 a.m. Eastern, skipping."
             echo "go=false" >> "$GITHUB_OUTPUT"
           fi
 
