@@ -5,7 +5,7 @@ import { picksForDay } from "../pick";
 
 // Trading cost per trade (buy + sell), as a fraction. 0.001 = 0.1%.
 const COST = 0.001;
-const START = 10000; // pretend starting money for EACH strategy, in dollars
+export const START = 10000; // pretend starting money for EACH strategy, in dollars
 
 // One day's return for a basket with a number of equal slots.
 // Each filled slot pays the trading cost; empty slots stay in cash (0% return).
@@ -22,7 +22,9 @@ interface Summary {
   color: string;
 }
 
-export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
+// Replays every checked day through the pretend accounts. Exported so the
+// Accounts summary at the top of the page shows the same numbers.
+export function simulate(rows: ScorecardRow[]) {
   // Group the checked rows by day.
   const byDay = new Map<string, ScorecardRow[]>();
   for (const r of rows) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r]);
@@ -51,6 +53,12 @@ export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
     market *= 1 + dayRows[0].market_return; // SPY that day
     data.push({ date: d, "Top pick": Math.round(top1), "Top 3": Math.round(top3), Market: Math.round(market) });
   }
+
+  return { top1, top3, market, tradeDays, top1Wins, top3Wins, data, days };
+}
+
+export function PaperTrading({ rows }: { rows: ScorecardRow[] }) {
+  const { top1, top3, market, tradeDays, top1Wins, top3Wins, data, days } = simulate(rows);
 
   const summary: Summary[] = [
     { name: "Top pick", value: top1, tradeDays, wins: top1Wins, color: "#f0b429" },

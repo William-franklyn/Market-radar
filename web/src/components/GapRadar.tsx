@@ -1,7 +1,7 @@
 import type { GapOpportunityRow, GapSnapshotRow } from "../types";
 import { pct } from "../format";
 
-const START = 10000; // pretend money in the Gap Radar account, in dollars
+export const GAP_START = 10000; // pretend money in the Gap Radar account, in dollars
 const STAKE = 1000; // each paper trade uses this much (10% of the start), if the cash is there
 
 interface Account {
@@ -13,7 +13,7 @@ interface Account {
 
 // Replays every paper trade in date order through one $10,000 account.
 // Money comes back on the day a trade is sold, so it can be used again.
-function runAccount(opps: GapOpportunityRow[]): Account {
+export function runAccount(opps: GapOpportunityRow[]): Account {
   const trades = opps.filter((o) => o.paper_trade);
   type Ev = { date: string; kind: 0 | 1; o: GapOpportunityRow }; // 0 = sell first, 1 = buy
   const events: Ev[] = [];
@@ -22,7 +22,7 @@ function runAccount(opps: GapOpportunityRow[]): Account {
     if (o.exit_date && o.result !== null && o.result !== undefined) events.push({ date: o.exit_date, kind: 0, o });
   }
   events.sort((a, b) => a.date.localeCompare(b.date) || a.kind - b.kind);
-  const acc: Account = { cash: START, tied: 0, taken: new Set(), skipped: 0 };
+  const acc: Account = { cash: GAP_START, tied: 0, taken: new Set(), skipped: 0 };
   const key = (o: GapOpportunityRow) => o.date + o.group;
   for (const e of events) {
     if (e.kind === 1) {
@@ -82,7 +82,7 @@ export function GapRadar({ snaps, opps }: { snaps: GapSnapshotRow[]; opps: GapOp
   const wins = settled.filter((o) => (o.result as number) > 0).length;
   const acc = runAccount(opps);
   const value = acc.cash + acc.tied; // trades still moving are counted at what we paid
-  const totalProfit = value - START;
+  const totalProfit = value - GAP_START;
 
   return (
     <div className="panel span-12">
@@ -147,7 +147,7 @@ export function GapRadar({ snaps, opps }: { snaps: GapSnapshotRow[]; opps: GapOp
       </div>
 
       <h2 style={{ marginTop: 14 }}>
-        Paper account · ${START.toLocaleString()} start · ${STAKE.toLocaleString()} per trade · bought cheap, sold
+        Paper account · ${GAP_START.toLocaleString()} start · ${STAKE.toLocaleString()} per trade · bought cheap, sold
         dear after the shares moved
       </h2>
       {settled.length === 0 && open.length === 0 ? (
@@ -156,7 +156,7 @@ export function GapRadar({ snaps, opps }: { snaps: GapSnapshotRow[]; opps: GapOp
         <>
           <div style={{ marginBottom: 4 }}>
             Account value <b>${value.toFixed(2)}</b>{" "}
-            <span className={totalProfit >= 0 ? "up" : "down"}>({signed(totalProfit / START, 2)})</span> · cash $
+            <span className={totalProfit >= 0 ? "up" : "down"}>({signed(totalProfit / GAP_START, 2)})</span> · cash $
             {acc.cash.toFixed(2)} · in moving trades ${acc.tied.toFixed(0)}
             {acc.skipped > 0 && <span className="sub"> · {acc.skipped} skipped, no free cash</span>}
           </div>

@@ -18,6 +18,7 @@ import { TodaysPick } from "./components/TodaysPick";
 import { Prices } from "./components/Prices";
 import { PaperTrading } from "./components/PaperTrading";
 import { GapRadar } from "./components/GapRadar";
+import { Accounts } from "./components/Accounts";
 
 type Theme = "dark" | "light";
 
@@ -99,6 +100,7 @@ export default function App() {
         <div className="grid"><div className="panel span-12 sub">Loading data…</div></div>
       ) : (
         <main className="grid">
+          <Accounts card={card} gapOpps={gapOpps} />
           <TodaysPick rows={today} />
           <Watchlist rows={today} />
           <Prices rows={prices} day={day} />

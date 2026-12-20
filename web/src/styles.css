@@ -111,3 +111,9 @@ a:hover { color: var(--accent); }
 .panel.max h2:hover::after { content: "Click or press Esc to close ✕"; color: var(--accent); }
 .panel.max .scroll { max-height: none; }
 .panel.max .recharts-responsive-container { height: calc(100vh - 140px) !important; }
+
+/* Accounts summary */
+.accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.account { border: 1px solid var(--border); padding: 10px; }
+.account-value { font-family: var(--mono); font-size: 22px; font-weight: 600; margin: 4px 0; }
+@media (max-width: 700px) { .accounts { grid-template-columns: 1fr; } }
