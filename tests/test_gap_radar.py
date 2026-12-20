@@ -115,5 +115,27 @@ class GapTests(unittest.TestCase):
         self.assertAlmostEqual(out.iloc[0]["result"], 1.02 / 1.00 - 1 - gr.COST)
 
 
+class AlertTests(unittest.TestCase):
+    def test_alert_only_for_tradable_gaps(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        old = gr.ALERT_FILE
+        gr.ALERT_FILE = os.path.join(d, "alert.md")
+        try:
+            snap = pd.DataFrame([
+                {**snap_row("KCB Group", "Nairobi", 1.00, True), "local_price": 130.0, "currency": "KES", "last_trade": "2026-12-14"},
+                {**snap_row("KCB Group", "Kampala", 1.10, True), "local_price": 4070.0, "currency": "UGX", "last_trade": "2026-12-14"},
+            ])
+            opps = gr.find_opportunities(snap)
+            gr.write_alert(opps, snap, date(2026, 12, 14))
+            text = open(gr.ALERT_FILE).read()
+            self.assertIn("KCB Group", text)
+            self.assertIn("buy on Nairobi, sell on Kampala", text)
+            gr.write_alert(opps.iloc[0:0], snap, date(2026, 12, 15))  # no gaps: no file
+            self.assertFalse(os.path.exists(gr.ALERT_FILE))
+        finally:
+            gr.ALERT_FILE = old
+
+
 if __name__ == "__main__":
     unittest.main()

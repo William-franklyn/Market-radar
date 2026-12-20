@@ -41,7 +41,8 @@ For each company listed on several exchanges (KCB, EABL, Equity, Jubilee, Nation
 4. Compares the cheapest and dearest fresh listings and subtracts an **assumed 4% round-trip cost** (`COST` in the script; replace it with real broker fees).
 5. Records a **paper trade** when the gap still beats the cost, then **3 days later** (the time to move shares between depositories) checks what selling would really have made.
    An **Accounts** card at the top of the dashboard shows both pretend accounts (Market Radar's news picks and Gap Radar's price gaps), each started with $10,000, with what they're worth now and the profit or loss. The dashboard runs every paper trade through a pretend **$10,000 account**: each trade uses $1,000, the money comes back (with the profit or loss) when the trade is sold, and trades are skipped if no cash is free.
-6. Never trades **blocked** markets (where money can't move freely) or gaps over 50% (almost always bad data).
+6. **Alerts your phone** on days with a gap that beats the cost: it opens a GitHub issue that @mentions you (the GitHub mobile app sends the notification), and, if you add a repo secret called `NTFY_TOPIC`, also sends a push through the free [ntfy](https://ntfy.sh) app subscribed to that topic. No gap, no alert.
+7. Never trades **blocked** markets (where money can't move freely) or gaps over 50% (almost always bad data).
 
 Results are saved to `data/gap_snapshots.csv` and `data/gap_opportunities.csv` and shown in the **Gap Radar** panel on the dashboard. Offline tests: `python -m unittest discover tests`. Prices come from the free pages at afx.kwayisi.org (one visit per page per day) and Yahoo Finance. Dar es Salaam is not covered yet.
 

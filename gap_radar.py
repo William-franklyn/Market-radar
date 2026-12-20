@@ -31,6 +31,9 @@ ET = ZoneInfo("America/New_York")
 DATA = "data"
 SNAP_FILE = os.path.join(DATA, "gap_snapshots.csv")
 OPP_FILE = os.path.join(DATA, "gap_opportunities.csv")
+# Written only when today has a gap worth acting on. The workflow turns it into
+# a phone alert (a GitHub issue that mentions you, plus ntfy if set up).
+ALERT_FILE = "gap_alert.md"
 
 # ---------- assumptions you can change ----------
 # Round-trip cost of one arbitrage, as a fraction of the money used: broker fees
@@ -356,6 +359,28 @@ def append_today(path, new, today):
     return new
 
 
+def write_alert(todays, snap, today):
+    """Write a short message about today's tradable gaps, or nothing if there are none."""
+    if os.path.exists(ALERT_FILE):
+        os.remove(ALERT_FILE)
+    hits = todays[todays["paper_trade"] == True]  # noqa: E712
+    if hits.empty:
+        return
+    lines = [f"Gap Radar found {len(hits)} gap(s) on {today.isoformat()} that beat the assumed "
+             f"{COST:.0%} cost. Paper trading only, not financial advice. Check prices yourself first.", ""]
+    for _, o in hits.iterrows():
+        lines.append(f"**{o['group']}**: buy on {o['buy_on']}, sell on {o['sell_on']}. "
+                     f"Gap {o['gap']:+.1%}, after costs {o['net_gap']:+.1%}.")
+        rows = snap[(snap["group"] == o["group"]) & (snap["exchange"].isin([o["buy_on"], o["sell_on"]]))]
+        for _, r in rows.iterrows():
+            lines.append(f"- {r['exchange']}: {r['local_price']:,.2f} {r['currency']} "
+                         f"(about ${r['usd_price']:.4f}), last trade {r['last_trade']}")
+        lines.append("")
+    with open(ALERT_FILE, "w") as f:
+        f.write("\n".join(lines))
+    print(f"Alert written to {ALERT_FILE}")
+
+
 def main():
     today = datetime.now(ET).date()
     snap = snapshot(today)
@@ -369,6 +394,7 @@ def main():
     snaps.to_csv(SNAP_FILE, index=False)
     opps.to_csv(OPP_FILE, index=False)
     todays = opps[opps["date"] == today.isoformat()]
+    write_alert(todays, snap, today)
     print(f"\nSaved {len(snap)} listings. Gaps today:")
     for _, o in todays.iterrows():
         tag = ("TRAP" if o["blocked"] else "CHECK DATA" if o["check_data"]

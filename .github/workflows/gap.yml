@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write # lets the job save the data files back to the repo
+  issues: write # lets the job open an alert issue when a gap is worth a look
 
 concurrency:
   group: save-data # never push at the same time as another job that saves data
@@ -67,4 +68,20 @@ jobs:
             git commit -m "Gaps for $(TZ=America/New_York date +%Y-%m-%d)"
             git pull --rebase
             git push
+          fi
+
+      # Phone alert, only on days with a gap that beats the cost.
+      # 1) A GitHub issue that @mentions you: the GitHub app on your phone notifies you.
+      # 2) Optional: a push through the free ntfy app, if you add an NTFY_TOPIC secret.
+      - name: Send a phone alert if there is a gap
+        if: steps.gate.outputs.go == 'true' && hashFiles('gap_alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          DAY=$(TZ=America/New_York date +%Y-%m-%d)
+          { cat gap_alert.md; echo; echo "@${{ github.repository_owner }}"; } > alert_body.md
+          gh issue create --title "Gap Radar alert $DAY" --body-file alert_body.md
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl -s -H "Title: Gap Radar alert $DAY" -d "$(head -c 3500 gap_alert.md)" "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
           fi
