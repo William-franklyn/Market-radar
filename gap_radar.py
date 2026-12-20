@@ -109,6 +109,13 @@ GROUPS = [
          {"exchange": "Gaborone", "source": "afx", "path": "bse/angl"},
          {"exchange": "London", "source": "yahoo", "ticker": "AAL.L"},
      ]},
+    # Outside Africa: a small EU market. One London GDR = one Vilnius share, and
+    # money moves freely inside the EU, so a gap here would be a real one.
+    {"group": "Ignitis Group (Lithuania)", "blocked": False, "note": "Vilnius share vs London GDR, 1 to 1.",
+     "listings": [
+         {"exchange": "Vilnius", "source": "yahoo", "ticker": "IGN1L.VS"},
+         {"exchange": "London", "source": "yahoo", "ticker": "IGN.L"},
+     ]},
     # Known traps: big gaps that exist BECAUSE money can't move freely.
     {"group": "Airtel Africa", "blocked": True, "note": "Trap: dollars are hard to get out of Nigeria.",
      "listings": [

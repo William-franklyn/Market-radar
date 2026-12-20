@@ -33,7 +33,7 @@ A second, separate tracker (`gap_radar.py`, run by `.github/workflows/gap.yml` e
 
 > **When the same share trades on two African exchanges, are there price gaps big enough to beat trading costs?**
 
-For each company listed on several exchanges (KCB, EABL, Equity, Jubilee, Nation Media and Kenya Airways in Nairobi and Kampala; the NewGold gold ETF in Johannesburg, Nairobi, Gaborone and Accra; Ecobank in Lagos, Accra and the BRVM; Anglo American in Johannesburg, Gaborone and London; plus Airtel Africa and Seplat in Lagos and London as known traps), it:
+For each company listed on several exchanges (KCB, EABL, Equity, Jubilee, Nation Media and Kenya Airways in Nairobi and Kampala; the NewGold gold ETF in Johannesburg, Nairobi, Gaborone and Accra; Ecobank in Lagos, Accra and the BRVM; Anglo American in Johannesburg, Gaborone and London; Ignitis Group in Vilnius and London, a small EU market outside Africa; plus Airtel Africa and Seplat in Lagos and London as known traps), it:
 
 1. Reads each listing's **last real trade** (date and price), not the headline price, which can be an old number.
 2. Converts everything to **US dollars** with that day's exchange rates.
