@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import type { NewsRow, PriceRow, ScoreRow, ScorecardRow } from "./types";
-import { loadLastUpdated, loadNews, loadPrices, loadScorecard, loadScores } from "./data/load";
+import type { GapOpportunityRow, GapSnapshotRow, NewsRow, PriceRow, ScoreRow, ScorecardRow } from "./types";
+import {
+  loadGapOpportunities,
+  loadGapSnapshots,
+  loadLastUpdated,
+  loadNews,
+  loadPrices,
+  loadScorecard,
+  loadScores,
+} from "./data/load";
 import { Watchlist } from "./components/Watchlist";
 import { Leaderboard } from "./components/Leaderboard";
 import { ScoreChart } from "./components/ScoreChart";
@@ -9,6 +17,7 @@ import { Analysis } from "./components/Analysis";
 import { TodaysPick } from "./components/TodaysPick";
 import { Prices } from "./components/Prices";
 import { PaperTrading } from "./components/PaperTrading";
+import { GapRadar } from "./components/GapRadar";
 
 type Theme = "dark" | "light";
 
@@ -17,6 +26,8 @@ export default function App() {
   const [card, setCard] = useState<ScorecardRow[]>([]);
   const [prices, setPrices] = useState<PriceRow[]>([]);
   const [news, setNews] = useState<NewsRow[]>([]);
+  const [gapSnaps, setGapSnaps] = useState<GapSnapshotRow[]>([]);
+  const [gapOpps, setGapOpps] = useState<GapOpportunityRow[]>([]);
   const [day, setDay] = useState("");
   const [updated, setUpdated] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
@@ -41,6 +52,12 @@ export default function App() {
       if (days.length) setDay(days[0]);
       setLoading(false);
     });
+  }, []);
+
+  // Gap Radar data loads on its own, so a missing file never blocks the rest.
+  useEffect(() => {
+    loadGapSnapshots().then(setGapSnaps);
+    loadGapOpportunities().then(setGapOpps);
   }, []);
 
   // Load headlines whenever the chosen day changes.
@@ -90,6 +107,7 @@ export default function App() {
           <Headlines rows={news} />
           <PaperTrading rows={card} />
           <Analysis rows={card} />
+          <GapRadar snaps={gapSnaps} opps={gapOpps} />
         </main>
       )}
     </>

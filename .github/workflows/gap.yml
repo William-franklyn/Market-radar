@@ -1,0 +1,70 @@
+name: Gap Radar
+
+on:
+  schedule:
+    # After African and London markets close (Johannesburg 17:00 SAST = 15:00 UTC,
+    # London 16:30 UTC). Two tries in case GitHub starts the first one late or drops it.
+    - cron: "23 17 * * 1-5"
+    - cron: "53 19 * * 1-5"
+  workflow_dispatch: # "Run workflow" button for manual runs
+
+permissions:
+  contents: write # lets the job save the data files back to the repo
+
+concurrency:
+  group: save-data # never push at the same time as another job that saves data
+  cancel-in-progress: false
+
+jobs:
+  gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Decide whether to run
+        id: gate
+        run: |
+          TODAY=$(TZ=America/New_York date +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run."
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          elif grep -q "^$TODAY," data/gap_snapshots.csv 2>/dev/null; then
+            echo "Already checked gaps today, skipping."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install packages
+        if: steps.gate.outputs.go == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Run the offline tests
+        if: steps.gate.outputs.go == 'true'
+        run: python -m unittest discover tests
+
+      - name: Check prices on every exchange
+        if: steps.gate.outputs.go == 'true'
+        run: python gap_radar.py
+
+      - name: Save today's gaps to the repo
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          git config user.name "market-radar-bot"
+          git config user.email "actions@github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Gaps for $(TZ=America/New_York date +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi

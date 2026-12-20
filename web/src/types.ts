@@ -40,3 +40,37 @@ export interface PriceRow {
   close: number;
   day_return: number;
 }
+
+// Gap Radar: one row per listing per day (data/gap_snapshots.csv).
+export interface GapSnapshotRow {
+  date: string;
+  group: string;
+  exchange: string;
+  symbol: string;
+  currency: string;
+  local_price: number;
+  last_trade: string;
+  days_since_trade: number;
+  volume: number | null;
+  usd_price: number | null;
+  fresh: boolean;
+  gold_value_usd: number | null;
+}
+
+// Gap Radar: cheapest vs dearest fresh listing per group per day (data/gap_opportunities.csv).
+export interface GapOpportunityRow {
+  date: string;
+  group: string;
+  buy_on: string;
+  sell_on: string;
+  buy_usd: number;
+  sell_usd: number;
+  gap: number;
+  net_gap: number;
+  blocked: boolean;
+  check_data: boolean;
+  paper_trade: boolean;
+  exit_date: string | null;
+  exit_sell_usd: number | null;
+  result: number | null; // what the paper trade made after costs, filled in a few days later
+}

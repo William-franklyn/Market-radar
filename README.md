@@ -27,6 +27,25 @@ The key question the project is built to answer with data, not opinion:
 
 ---
 
+## Gap Radar: African cross-listings
+
+A second, separate tracker (`gap_radar.py`, run by `.github/workflows/gap.yml` every weekday after African markets close) asks a different question:
+
+> **When the same share trades on two African exchanges, are there price gaps big enough to beat trading costs?**
+
+For each company listed on several exchanges (KCB, EABL, Equity, Jubilee, Nation Media and Kenya Airways in Nairobi and Kampala; the NewGold gold ETF in Johannesburg, Nairobi, Gaborone and Accra; Ecobank in Lagos, Accra and the BRVM; Anglo American in Johannesburg, Gaborone and London; plus Airtel Africa and Seplat in Lagos and London as known traps), it:
+
+1. Reads each listing's **last real trade** (date and price), not the headline price, which can be an old number.
+2. Converts everything to **US dollars** with that day's exchange rates.
+3. **Ignores stale listings** (no trade in the last 4 days). Most "gaps" in African cross-listings are just old prices.
+4. Compares the cheapest and dearest fresh listings and subtracts an **assumed 4% round-trip cost** (`COST` in the script; replace it with real broker fees).
+5. Records a **paper trade** when the gap still beats the cost, then **3 days later** (the time to move shares between depositories) checks what selling would really have made.
+6. Never trades **blocked** markets (where money can't move freely) or gaps over 50% (almost always bad data).
+
+Results are saved to `data/gap_snapshots.csv` and `data/gap_opportunities.csv` and shown in the **Gap Radar** panel on the dashboard. Offline tests: `python -m unittest discover tests`. Prices come from the free pages at afx.kwayisi.org (one visit per page per day) and Yahoo Finance. Dar es Salaam is not covered yet.
+
+---
+
 ## System architecture
 
 ```mermaid

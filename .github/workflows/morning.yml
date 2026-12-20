@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write # lets the job save the data files back to the repo
 
+concurrency:
+  group: save-data # never push at the same time as the Gap Radar job
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
