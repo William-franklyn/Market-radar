@@ -116,3 +116,24 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-12-08,SPCE,-0.761,3,1,0.467,"Virgin Galactic Holdings, Inc.",False,False,-0.254,0.0,,0.00813,0.00217,0.00596,False
 2026-12-08,T,-0.441,1,1,0.6,AT&T Inc.,False,False,-0.441,1.0,,0.04664,0.00217,0.04447,False
 2026-12-08,SMCI,-0.536,1,1,0.8,"Super Micro Computer, Inc.",False,False,-0.536,0.0,,-0.03955,0.00217,-0.04173,True
+2026-12-18,DRI,0.385,1,1,0.4,"Darden Restaurants, Inc. Commo",False,False,0.385,1.0,,-0.00579,0.01453,-0.02033,False
+2026-12-18,INTC,0.37,1,0,0.9,Intel Corporation,False,False,0.37,0.0,,0.02797,0.01453,0.01344,True
+2026-12-18,CEG,0.293,1,1,0.1,Constellation Energy Corporati,False,False,0.293,1.0,,0.02502,0.01453,0.01049,True
+2026-12-18,GOOGL,0.422,3,1,0.367,Alphabet Inc.,False,False,0.14,1.0,,0.01135,0.01453,-0.00318,True
+2026-12-18,NVO,0.14,1,0,0.7,Novo Nordisk A/S Common Stock,False,False,0.14,0.0,,-0.03316,0.01453,-0.04769,False
+2026-12-18,TSM,0.133,1,0,0.3,Taiwan Semiconductor Manufactu,False,False,0.133,0.0,,0.00658,0.01453,-0.00796,True
+2026-12-18,APLE,0.112,1,1,0.2,"Apple Hospitality REIT, Inc. C",False,False,0.112,0.0,,-0.00373,0.01453,-0.01826,False
+2026-12-18,AMD,0.019,1,0,0.3,"Advanced Micro Devices, Inc.",False,False,0.019,0.0,,0.02139,0.01453,0.00686,True
+2026-12-18,NVDA,0.969,51,12,0.347,NVIDIA Corporation,True,True,0.019,3.0,,0.02564,0.01453,0.0111,True
+2026-12-18,AAPL,0.325,21,4,0.214,Apple Inc.,True,False,0.015,0.0,,0.01821,0.01453,0.00367,True
+2026-12-18,AVGO,0.0,1,0,0.0,Broadcom Inc.,False,False,0.0,0.0,,0.01416,0.01453,-0.00037,
+2026-12-18,PRGS,0.0,1,1,0.0,Progress Software Corporation,False,False,0.0,1.0,,-0.11636,0.01453,-0.1309,
+2026-12-18,MS,0.0,1,0,0.2,Morgan Stanley Common Stock,False,False,0.0,0.0,,-0.00184,0.01453,-0.01637,
+2026-12-18,PLTR,-0.022,1,0,0.4,Palantir Technologies Inc.,False,False,-0.022,0.0,,0.04334,0.01453,0.02881,False
+2026-12-18,META,-0.026,1,0,0.1,"Meta Platforms, Inc.",False,False,-0.026,0.0,,0.00239,0.01453,-0.01214,False
+2026-12-18,MU,-0.775,16,9,0.325,"Micron Technology, Inc.",False,True,-0.048,7.0,,0.01064,0.01453,-0.00389,False
+2026-12-18,AMZN,-0.614,3,1,0.433,"Amazon.com, Inc.",False,False,-0.205,1.0,,0.01334,0.01453,-0.00119,False
+2026-12-18,NKE,-0.697,2,2,0.35,"Nike, Inc. Common Stock",False,True,-0.349,2.0,,-0.03846,0.01453,-0.05299,True
+2026-12-18,SNDK,-0.392,1,1,0.6,Sandisk Corporation,False,False,-0.392,0.0,,0.03579,0.01453,0.02126,False
+2026-12-18,TSLA,-0.536,1,1,0.8,"Tesla, Inc. ",True,False,-0.536,1.0,,0.04748,0.01453,0.03295,False
+2026-12-18,SPCE,-0.74,1,1,0.9,"Virgin Galactic Holdings, Inc.",False,False,-0.74,1.0,,0.08411,0.01453,0.06958,False
