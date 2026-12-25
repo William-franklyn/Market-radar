@@ -1,0 +1,5 @@
+date,group,exchange,symbol,currency,local_price,last_trade,days_since_trade,volume,usd_price,fresh,gold_value_usd
+2026-12-25,Anglo American,London,AAL.L,GBP,3194.0,2026-12-24,1,1061899.0,40.85653,True,
+2026-12-25,Ignitis Group (Lithuania),Vilnius,IGN1L.VS,EUR,22.100000381469727,2026-12-23,2,20924.0,23.681955,True,
+2026-12-25,Airtel Africa,London,AAF.L,GBP,301.6000061035156,2026-12-24,1,808698.0,3.857962,True,
+2026-12-25,Seplat Energy,London,SEPL.L,GBP,750.0,2026-12-24,1,18894.0,9.593737,True,
