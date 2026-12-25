@@ -199,6 +199,9 @@ def fetch_yahoo(ticker):
     except Exception as e:
         print(f"  {ticker}: could not load ({e})")
         return None
+    if h is None or h.empty or "Volume" not in h or "Close" not in h:
+        print(f"  {ticker}: no recent trades")
+        return None
     h = h[h["Volume"] > 0]  # only days with real trades
     if h.empty or not currency:
         print(f"  {ticker}: no recent trades")
@@ -228,6 +231,14 @@ def usd_rate(currency):
             rate = float(h["Close"].iloc[-1])
     except Exception:
         pass
+    if rate is None:
+        # Yahoo often blocks GitHub Actions IPs. Free no-key fallback.
+        try:
+            r = requests.get("https://open.er-api.com/v6/latest/USD", timeout=15)
+            r.raise_for_status()
+            rate = float(r.json()["rates"][currency])
+        except Exception:
+            pass
     if rate is None and currency in PEGS:
         base, per_base = PEGS[currency]
         base_rate = usd_rate(base)
@@ -285,7 +296,13 @@ def snapshot(today):
             })
             print(f"  {l['exchange']:13} {info['price']:>12,.2f} {info['currency']}  "
                   f"last trade {info['last_trade']} ({age} days)  = ${usd if usd else float('nan'):.4f}")
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=SNAP_COLUMNS)
+
+
+OPP_COLUMNS = ["date","group","buy_on","sell_on","buy_usd","sell_usd","gap","net_gap",
+               "blocked","check_data","paper_trade","exit_date","exit_sell_usd","result"]
+SNAP_COLUMNS = ["date","group","exchange","symbol","currency","local_price","last_trade",
+                "days_since_trade","volume","usd_price","fresh","gold_value_usd"]
 
 
 def find_opportunities(snap):
@@ -317,7 +334,7 @@ def find_opportunities(snap):
             "exit_sell_usd": None,
             "result": None,
         })
-    return pd.DataFrame(out)
+    return pd.DataFrame(out, columns=OPP_COLUMNS)
 
 
 def settle_paper_trades(opps, snaps, today):
@@ -352,10 +369,14 @@ def settle_paper_trades(opps, snaps, today):
 
 def append_today(path, new, today):
     """Add today's rows to a CSV, replacing any rows already saved for today."""
-    if os.path.exists(path):
-        old = pd.read_csv(path)
-        old = old[old["date"] != today.isoformat()]
-        new = pd.concat([old, new], ignore_index=True)
+    if os.path.exists(path) and os.path.getsize(path) > 0:
+        try:
+            old = pd.read_csv(path)
+        except Exception:
+            old = pd.DataFrame(columns=new.columns)
+        if "date" in old:
+            old = old[old["date"] != today.isoformat()]
+            new = pd.concat([old, new], ignore_index=True)
     return new
 
 
@@ -363,6 +384,8 @@ def write_alert(todays, snap, today):
     """Write a short message about today's tradable gaps, or nothing if there are none."""
     if os.path.exists(ALERT_FILE):
         os.remove(ALERT_FILE)
+    if todays.empty or "paper_trade" not in todays:
+        return
     hits = todays[todays["paper_trade"] == True]  # noqa: E712
     if hits.empty:
         return
