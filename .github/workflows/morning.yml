@@ -35,12 +35,13 @@ jobs:
           elif grep -q "$TODAY" data/daily_scores.csv 2>/dev/null; then
             echo "Already scanned today, skipping."
             echo "go=false" >> "$GITHUB_OUTPUT"
-          elif [ "$H" -ge 6 ] && [ "$H" -lt 12 ]; then
-            echo "Inside the 6:00 to 11:59 a.m. Eastern window, running."
-            echo "go=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Not between 6:00 and 11:59 a.m. Eastern, skipping."
-            echo "go=false" >> "$GITHUB_OUTPUT"
+            # GitHub delayed Dec 22-24 starts by 6+ hours (noon-3pm ET),
+            # so the old 6am-noon gate skipped every scan after Dec 18.
+            # Cron only fires weekday mornings UTC; a late start the same
+            # ET day must still scan. Already-scanned check above dedupes.
+            echo "Not scanned today yet (hour $H ET), running even if GitHub started late."
+            echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up Python
