@@ -137,3 +137,35 @@ date,ticker,score,stories,trusted_sources,avg_surprise,company,on_watchlist,pick
 2026-12-18,SNDK,-0.392,1,1,0.6,Sandisk Corporation,False,False,-0.392,0.0,,0.03579,0.01453,0.02126,False
 2026-12-18,TSLA,-0.536,1,1,0.8,"Tesla, Inc. ",True,False,-0.536,1.0,,0.04748,0.01453,0.03295,False
 2026-12-18,SPCE,-0.74,1,1,0.9,"Virgin Galactic Holdings, Inc.",False,False,-0.74,1.0,,0.08411,0.01453,0.06958,False
+2026-12-28,GM,0.28,1,1,0.2,General Motors Company,False,False,0.28,1.0,,-0.00732,0.00276,-0.01008,False
+2026-12-28,S,0.128,1,0,0.2,"SentinelOne, Inc. Class A Comm",False,False,0.128,0.0,,0.0125,0.00276,0.00974,True
+2026-12-28,DIS,0.182,2,1,0.4,Walt Disney Company (The) Comm,False,False,0.091,1.0,,-0.00515,0.00276,-0.0079,False
+2026-12-28,AMZN,0.159,3,0,0.167,"Amazon.com, Inc.",False,False,0.053,0.0,,0.00698,0.00276,0.00423,True
+2026-12-28,GS,0.098,2,2,0.6,"Goldman Sachs Group, Inc. (The",False,True,0.049,2.0,,0.00593,0.00276,0.00318,True
+2026-12-28,TSLA,2.336,64,8,0.303,"Tesla, Inc. ",True,False,0.036,0.0,,-0.00823,0.00276,-0.01098,False
+2026-12-28,META,0.123,4,0,0.275,"Meta Platforms, Inc.",False,False,0.031,0.0,,0.00373,0.00276,0.00097,True
+2026-12-28,AAPL,1.321,48,4,0.15,Apple Inc.,True,False,0.028,0.0,,-0.00911,0.00276,-0.01186,False
+2026-12-28,WMT,0.04,2,1,0.1,Walmart Inc.,False,False,0.02,1.0,,-0.0056,0.00276,-0.00835,False
+2026-12-28,GOOGL,0.072,4,1,0.075,Alphabet Inc.,False,False,0.018,1.0,,0.00297,0.00276,0.00022,True
+2026-12-28,AAL,0.013,1,0,0.1,"American Airlines Group, Inc.",False,False,0.013,0.0,,0.01407,0.00276,0.01132,True
+2026-12-28,BA,0.013,1,0,0.1,Boeing Company (The) Common St,False,False,0.013,0.0,,-0.00099,0.00276,-0.00374,False
+2026-12-28,EFX,0.005,1,0,0.0,"Equifax, Inc. Common Stock",False,False,0.005,0.0,,0.00821,0.00276,0.00546,True
+2026-12-28,DELL,0.0,1,0,0.0,Dell Technologies Inc. Class C,False,False,0.0,0.0,,-0.00807,0.00276,-0.01083,
+2026-12-28,AXP,0.0,1,0,0.0,American Express Company Commo,False,False,0.0,0.0,,0.00409,0.00276,0.00133,
+2026-12-28,COIN,0.0,2,2,0.1,"Coinbase Global, Inc.",False,False,0.0,1.0,,0.00833,0.00276,0.00557,
+2026-12-28,CSCO,0.0,1,0,0.0,"Cisco Systems, Inc.",False,False,0.0,0.0,,-0.00848,0.00276,-0.01123,
+2026-12-28,COST,0.0,1,0,0.1,Costco Wholesale Corporation,False,False,0.0,0.0,,-0.00277,0.00276,-0.00553,
+2026-12-28,MSTR,0.0,1,1,0.2,Strategy Inc,False,False,0.0,0.0,,0.00936,0.00276,0.00661,
+2026-12-28,MU,-0.04,3,2,0.067,"Micron Technology, Inc.",False,False,-0.013,0.0,,0.02822,0.00276,0.02546,False
+2026-12-28,NVDA,-1.498,79,17,0.253,NVIDIA Corporation,True,True,-0.019,4.0,,0.02301,0.00276,0.02025,False
+2026-12-28,AMD,-0.03,1,0,0.0,"Advanced Micro Devices, Inc.",False,False,-0.03,0.0,,0.0231,0.00276,0.02034,False
+2026-12-28,AVGO,-0.166,3,0,0.3,Broadcom Inc.,False,False,-0.056,0.0,,0.01354,0.00276,0.01079,False
+2026-12-28,PLTR,-0.066,1,0,0.4,Palantir Technologies Inc.,False,False,-0.066,0.0,,0.0053,0.00276,0.00254,False
+2026-12-28,DAL,-0.136,2,0,0.4,"Delta Air Lines, Inc. Common S",False,False,-0.068,0.0,,0.00845,0.00276,0.00569,False
+2026-12-28,ERIC,-0.08,1,1,0.2,Ericsson,False,False,-0.08,1.0,,0.00281,0.00276,6e-05,False
+2026-12-28,UBER,-0.126,1,0,0.6,"Uber Technologies, Inc. Common",False,False,-0.126,0.0,,-0.00425,0.00276,-0.00701,True
+2026-12-28,LYFT,-0.126,1,0,0.6,"Lyft, Inc.",False,False,-0.126,0.0,,-0.00745,0.00276,-0.0102,True
+2026-12-28,UBS,-0.312,1,1,0.5,UBS Group AG Registered Ordina,False,False,-0.312,1.0,,0.00318,0.00276,0.00042,False
+2026-12-28,CRWV,-0.595,1,1,0.8,"CoreWeave, Inc.",False,False,-0.595,1.0,,0.05245,0.00276,0.04969,False
+2026-12-28,NBIS,-0.595,1,1,0.8,Nebius Group N.V.,False,False,-0.595,1.0,,0.02478,0.00276,0.02203,False
+2026-12-28,ORCL,-0.595,1,1,0.8,Oracle Corporation Common Stoc,False,False,-0.595,1.0,,0.00521,0.00276,0.00245,False
