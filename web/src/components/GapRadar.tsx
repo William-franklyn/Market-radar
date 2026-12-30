@@ -119,7 +119,7 @@ export function GapRadar({ snaps, opps }: { snaps: GapSnapshotRow[]; opps: GapOp
                     {o && r.exchange === o.sell_on && <span className="down"> sell</span>}
                   </td>
                   <td className="num">
-                    {r.local_price.toLocaleString()} {r.currency}
+                    {r.local_price === null || r.local_price === undefined ? "-" : r.local_price.toLocaleString()} {r.currency}
                   </td>
                   <td className="num">
                     {money(r.usd_price)}

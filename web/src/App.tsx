@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { GapOpportunityRow, GapSnapshotRow, NewsRow, PriceRow, ScoreRow, ScorecardRow } from "./types";
 import {
   loadGapOpportunities,
@@ -21,6 +21,17 @@ import { GapRadar } from "./components/GapRadar";
 import { Accounts } from "./components/Accounts";
 
 type Theme = "dark" | "light";
+
+// One broken panel must never blank the whole page (a missing price in the
+// Gap Radar data did exactly that on 2026-12-29).
+class PanelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (this.state.failed) return <div className="panel span-12 sub">This panel could not load. The rest of the page is fine.</div>;
+    return this.props.children;
+  }
+}
 
 export default function App() {
   const [scores, setScores] = useState<ScoreRow[]>([]);
@@ -100,16 +111,16 @@ export default function App() {
         <div className="grid"><div className="panel span-12 sub">Loading data…</div></div>
       ) : (
         <main className="grid">
-          <Accounts card={card} gapOpps={gapOpps} />
-          <TodaysPick rows={today} />
-          <Watchlist rows={today} />
-          <Prices rows={prices} day={day} />
-          <Leaderboard rows={today} />
-          <ScoreChart rows={scores} />
-          <Headlines rows={news} />
-          <PaperTrading rows={card} />
-          <Analysis rows={card} />
-          <GapRadar snaps={gapSnaps} opps={gapOpps} />
+          <PanelBoundary><Accounts card={card} gapOpps={gapOpps} /></PanelBoundary>
+          <PanelBoundary><TodaysPick rows={today} /></PanelBoundary>
+          <PanelBoundary><Watchlist rows={today} /></PanelBoundary>
+          <PanelBoundary><Prices rows={prices} day={day} /></PanelBoundary>
+          <PanelBoundary><Leaderboard rows={today} /></PanelBoundary>
+          <PanelBoundary><ScoreChart rows={scores} /></PanelBoundary>
+          <PanelBoundary><Headlines rows={news} /></PanelBoundary>
+          <PanelBoundary><PaperTrading rows={card} /></PanelBoundary>
+          <PanelBoundary><Analysis rows={card} /></PanelBoundary>
+          <PanelBoundary><GapRadar snaps={gapSnaps} opps={gapOpps} /></PanelBoundary>
         </main>
       )}
     </>

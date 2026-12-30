@@ -48,7 +48,7 @@ export interface GapSnapshotRow {
   exchange: string;
   symbol: string;
   currency: string;
-  local_price: number;
+  local_price: number | null;
   last_trade: string;
   days_since_trade: number;
   volume: number | null;
