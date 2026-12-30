@@ -19,9 +19,22 @@ describe("picksForDay", () => {
     expect(picksForDay(rows).map((r) => r.ticker)).toEqual(["MU", "AMD"]);
   });
 
-  it("new rules: no pick_rank means no pick that day", () => {
-    const rows = [row({ ticker: "TSLA", score: 8, avg_score: 0.1, pick_eligible: true })];
-    expect(picksForDay(rows)).toEqual([]);
+  it("new rules: no pick_rank still trades the day's best average scores", () => {
+    const rows = [
+      row({ ticker: "TSLA", score: 8, avg_score: 0.1, pick_eligible: true }),
+      row({ ticker: "GM", score: 0.28, avg_score: 0.28 }),
+      row({ ticker: "NVDA", score: 0, stories: 0, avg_score: 0 }),
+      row({ ticker: "AMD", score: -0.2, avg_score: -0.2 }),
+    ];
+    expect(picksForDay(rows).map((r) => r.ticker)).toEqual(["GM", "TSLA"]);
+  });
+
+  it("new rules: even an all-negative day trades its best-scoring stock", () => {
+    const rows = [
+      row({ ticker: "TSLA", score: -0.5, avg_score: -0.5 }),
+      row({ ticker: "AMD", score: -0.1, avg_score: -0.1 }),
+    ];
+    expect(picksForDay(rows).map((r) => r.ticker)).toEqual(["AMD", "TSLA"]);
   });
 
   it("old days keep the old rule (total score of 0.5+ and eligible)", () => {
