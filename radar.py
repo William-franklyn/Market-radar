@@ -265,7 +265,18 @@ def company_scores(df):
     # The pick: any stock with 2+ independent trusted stories and a strong average score.
     table["pick_eligible"] = table["independent_trusted"] >= MIN_INDEPENDENT_TRUSTED
     candidates = table[table["pick_eligible"] & (table["avg_score"] >= MIN_AVG_SCORE)]
-    order = candidates.sort_values("avg_score", ascending=False).index
+    order = candidates.sort_values(["avg_score", "score"], ascending=False).index
+    if len(order) == 0:
+        # Every scanned trading day still gets a top pick in the data itself,
+        # so paper trading never sits out a day just because nothing passed
+        # the strict rules. Fall back to the day's best average story scores
+        # (positive scores first; on an all-negative day, the least bad),
+        # matching the web dashboard's fallback in web/src/pick.ts.
+        scored = table[table["stories"] > 0].sort_values(
+            ["avg_score", "score"], ascending=False
+        )
+        positive = scored[scored["avg_score"] > 0]
+        order = (positive if len(positive) else scored).head(3).index
     table["pick_rank"] = pd.Series(range(1, len(order) + 1), index=order)  # 1 = today's pick, empty = not picked
 
     table.index.name = "ticker"
@@ -316,7 +327,12 @@ def main():
     print("\nWATCHLIST\n", scores[scores["on_watchlist"]].to_string())
     print("\nTOP 15\n", scores.head(15).to_string())
     picks = scores[scores["pick_rank"].notna()].sort_values("pick_rank")
-    print("\nTODAY'S PICK:", picks.index[0] if len(picks) else "none (no stock passed the rules)")
+    if len(picks):
+        top = picks.iloc[0]
+        qualified = bool(top["pick_eligible"]) and top["avg_score"] >= MIN_AVG_SCORE
+        print("\nTODAY'S PICK:", picks.index[0], "" if qualified else "(fallback: no stock passed the strict rules)")
+    else:
+        print("\nTODAY'S PICK: none (no company news today)")
     save_history(scores, scored, now.strftime("%Y-%m-%d"))
 
 
