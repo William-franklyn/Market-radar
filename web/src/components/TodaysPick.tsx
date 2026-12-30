@@ -2,9 +2,10 @@ import type { ScoreRow } from "../types";
 import { fmt } from "../format";
 import { picksForDay, usesNewRules } from "../pick";
 
-// The rules themselves live in radar.py:
-// any US stock with 2+ trusted stories from the general news feeds
-// (not our extra watchlist searches) and an average story score of 0.3 or more.
+// The rules themselves live in radar.py: a stock with 2+ trusted stories from
+// the general news feeds (not our extra watchlist searches) and an average
+// story score of 0.3 or more ranks first. Every trading day trades, so if
+// nothing passes, the day's best average score is still today's top pick.
 export function TodaysPick({ rows }: { rows: ScoreRow[] }) {
   const pick = picksForDay(rows)[0];
   const newRules = usesNewRules(rows);
@@ -28,12 +29,7 @@ export function TodaysPick({ rows }: { rows: ScoreRow[] }) {
           </div>
         </div>
       ) : (
-        <div className="sub">
-          No pick today.{" "}
-          {newRules
-            ? "No stock had 2+ trusted stories from the general feeds and an average story score of 0.30 or more."
-            : "No stock had a score of 0.5 or more backed by 2+ trusted sources."}
-        </div>
+        <div className="sub">No scored stocks this day, so there is no top pick to trade.</div>
       )}
     </div>
   );
