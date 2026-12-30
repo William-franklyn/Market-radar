@@ -17,7 +17,7 @@ Every weekday at **8:30 a.m. Eastern**, before the US market opens, Market Radar
 1. **Collects** hundreds of business headlines from major feeds plus targeted searches for the watchlist (AAPL, NVDA, TSLA).
 2. **Reads** every headline with a large language model (Llama 3.3 70B), which returns the companies involved, a **sentiment** score and a **surprise** score.
 3. **Weights** each story by how trustworthy its source is, then adds the stories up into one score per company.
-4. **Picks** at most one stock per day, only if it passes strict safety rules.
+4. **Picks** a top stock every trading day: a stock passing the strict safety rules ranks first, otherwise the day's best average story score is the top pick.
 5. **Checks itself.** After each trading day, it compares every score against what the price actually did, and tracks a $10,000 paper portfolio against simply holding the market (SPY).
 6. **Publishes** everything to a live dashboard that updates by itself.
 
@@ -193,7 +193,7 @@ A stock can be **Today's Pick** only if all of these hold:
 3. **Press releases count for nothing.**
 4. **It is a real, listed US stock.**
 
-If nothing passes, the dashboard says **"No pick today"** and the paper portfolio stays in cash. Doing nothing is a valid decision.
+Every trading day trades. If nothing passes the strict rules, the day's best average story score still becomes the top pick (positive scores first), and the paper portfolio trades it at that day's real open-to-close prices. Days with no scan at all have no scores, so no pick is invented for them.
 
 ---
 
@@ -245,7 +245,7 @@ Built to feel like a professional trading terminal: dark panels, dense data, gre
 
 | Panel | What it shows |
 |---|---|
-| Today's Pick | The one stock passing every safety rule, or "No pick today" |
+| Today's Pick | The day's top pick: a stock passing every safety rule if there is one, otherwise the best average story score |
 | Watchlist | Score, story count, trusted sources and eligibility for AAPL, NVDA, TSLA |
 | Prices | Open-to-close move per stock and a 3-month % chart vs SPY |
 | All companies | Every company in the day's news, ranked by score |
