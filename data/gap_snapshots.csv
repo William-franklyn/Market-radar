@@ -11,3 +11,7 @@ date,group,exchange,symbol,currency,local_price,last_trade,days_since_trade,volu
 2026-12-29,Ignitis Group (Lithuania),Vilnius,IGN1L.VS,EUR,,2026-12-29,0,9800.0,,True,
 2026-12-29,Airtel Africa,London,AAF.L,GBP,301.0,2026-12-29,0,1858078.0,3.832198,True,
 2026-12-29,Seplat Energy,London,SEPL.L,GBP,753.0,2026-12-29,0,56118.0,9.586861,True,
+2026-12-30,Anglo American,London,AAL.L,GBP,,2026-12-30,0,1599794.0,,True,
+2026-12-30,Ignitis Group (Lithuania),Vilnius,IGN1L.VS,EUR,,2026-12-30,0,9651.0,,True,
+2026-12-30,Airtel Africa,London,AAF.L,GBP,,2026-12-30,0,3301595.0,,True,
+2026-12-30,Seplat Energy,London,SEPL.L,GBP,,2026-12-30,0,25446.0,,True,
