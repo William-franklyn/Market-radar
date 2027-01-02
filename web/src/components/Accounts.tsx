@@ -26,12 +26,16 @@ function Card({ name, how, start, value }: { name: string; how: string; start: n
 // it started with, what it is worth now, and the profit or loss.
 export function Accounts({ card }: { card: ScorecardRow[] }) {
   const news = simulate(card);
+  const total = news.top1 + news.top3;
+  const totalStart = START * 2;
 
   return (
     <div className="panel span-12">
       <h2>My paper accounts · pretend money · not financial advice</h2>
       <div className="accounts">
-        <Card name="News picks (Market Radar)" how="Buys the day's top pick, US stocks" start={START} value={news.top1} />
+        <Card name="Top pick (Market Radar)" how="Buys the day's top pick, US stocks" start={START} value={news.top1} />
+        <Card name="Combined pick (Top 3)" how="Equal split across the day's top 3 picks" start={START} value={news.top3} />
+        <Card name="Total" how={`Started with ${dollars(totalStart)}`} start={totalStart} value={total} />
       </div>
     </div>
   );
